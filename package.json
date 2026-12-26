@@ -1,0 +1,40 @@
+{
+  "name": "noel-mac-app",
+  "productName": "Noel",
+  "version": "1.0.0",
+  "description": "Đêm Noel Của Em — Gửi Quỳnh Anh",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:mac": "electron-builder --mac dmg"
+  },
+  "build": {
+    "appId": "com.minhbel.noel",
+    "productName": "Noel",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "index.html",
+      "nhac.mp3",
+      "*.jpg",
+      "*.png",
+      "icon.icns"
+    ],
+    "mac": {
+      "icon": "icon.icns",
+      "category": "public.app-category.lifestyle",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["x64", "arm64"]
+        }
+      ]
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  }
+}

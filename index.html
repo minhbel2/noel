@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Gửi Quỳnh Anh — Đêm Noel Của Em</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #f6c967;
+      --gold-deep: #c98f29;
+      --crimson: #9b1c2e;
+      --crimson-bright: #cf2b42;
+      --cream: #fcf5e6;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: #070b1a; color: #fff;
+    }
+
+    .font-serif-display { font-family: 'Playfair Display', serif; }
+    .font-script { font-family: 'Dancing Script', cursive; }
+
+    #introOverlay {
+      position: fixed; inset: 0; z-index: 120;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 24px;
+      background: radial-gradient(circle at 50% 35%, #5e0e1b 0%, #1c0c13 58%, #070b1a 100%);
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+    #introOverlay.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    @keyframes bulbGlow {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.28); }
+    }
+    .tree-bulb {
+      opacity: 0.2; transition: opacity 0.6s ease, filter 0.6s ease;
+      transform-box: fill-box; transform-origin: center;
+    }
+    .tree-bulb.on {
+      opacity: 1; filter: drop-shadow(0 0 6px #fde047) drop-shadow(0 0 14px #f59e0b);
+      animation: bulbGlow 1.5s ease-in-out infinite;
+    }
+
+    @keyframes lanternFloat {
+      0% { transform: translate(-50%, 0) scale(0.82) rotate(-4deg); opacity: 0; }
+      10% { opacity: 1; }
+      50% { transform: translate(-50%, -44vh) scale(1.04) rotate(3.5deg); opacity: 1; }
+      100% { transform: translate(-50%, -96vh) scale(0.76) rotate(-2.5deg); opacity: 0.12; }
+    }
+    @keyframes flameFlicker {
+      0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.9; }
+      50% { transform: translateX(-50%) scale(1.28); opacity: 1; }
+    }
+    .sky-lantern {
+      position: absolute; bottom: -36px; pointer-events: auto; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center;
+      animation: lanternFloat 11.5s ease-out forwards;
+      z-index: 12;
+    }
+    .sky-lantern.pair .lantern-body {
+      width: 66px; height: 84px;
+      background:
+        repeating-linear-gradient(90deg, rgba(155,28,46,0.25) 0 1px, transparent 1px 13px),
+        radial-gradient(circle at 50% 65%, #fffbeb 0%, #fde08d 34%, #f97316 76%, #9b1c2e 100%);
+    }
+    .lantern-body {
+      position: relative;
+      width: 78px; height: 98px;
+      border-radius: 38px 38px 16px 16px;
+      background:
+        repeating-linear-gradient(90deg, rgba(120,53,15,0.26) 0 1.2px, transparent 1.2px 15px),
+        radial-gradient(circle at 50% 72%, #fffbeb 0%, #fde08d 36%, #f59e0b 76%, #9a3412 100%);
+      box-shadow: 0 0 34px rgba(253, 224, 71, 0.92), 0 0 74px rgba(245, 158, 11, 0.5);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: #7c2d12;
+      border: 2px solid rgba(254, 240, 138, 0.9);
+    }
+    .lantern-cap-top {
+      width: 34px; height: 8px; border-radius: 6px 6px 0 0;
+      background: #7c2d12; border: 1px solid #fde08d; margin-bottom: -2px;
+    }
+    .lantern-flame {
+      position: absolute; bottom: 10px; left: 50%; width: 14px; height: 20px;
+      border-radius: 50% 50% 45% 45%;
+      background: radial-gradient(circle, #ffffff 20%, #fde047 62%, #ea580c 100%);
+      animation: flameFlicker 0.85s ease-in-out infinite;
+    }
+    .lantern-tassel {
+      width: 3px; height: 20px;
+      background: linear-gradient(180deg, #fde08d, #cf2b42);
+      box-shadow: 0 0 8px rgba(253, 224, 71, 0.7);
+    }
+    .lantern-label {
+      margin-top: 4px; padding: 4px 13px; border-radius: 9999px;
+      background: rgba(7,11,26,0.84); border: 1px solid rgba(246,201,103,0.65);
+      color: #fde08d; font-size: 12px; font-weight: 700; white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+    .lantern-chip {
+      padding: 6px 11px; border-radius: 9999px; font-size: 11px; font-weight: 600;
+      background: rgba(15, 27, 61, 0.78); border: 1px solid rgba(246,201,103,0.38);
+      color: #fff8d6; transition: all 0.2s ease; cursor: pointer;
+    }
+    .lantern-chip.done {
+      background: linear-gradient(135deg, #b82136 0%, #7d1120 100%);
+      border-color: #fde08d; color: #fde08d;
+    }
+
+    .top-bar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 80;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 6px; padding: 8px 10px;
+      background: linear-gradient(180deg, rgba(7, 11, 26, 0.92) 0%, rgba(7, 11, 26, 0.55) 68%, rgba(7, 11, 26, 0) 100%);
+      flex-wrap: wrap;
+    }
+
+    .glass-pill {
+      background: rgba(15, 27, 61, 0.72);
+      border: 1px solid rgba(246, 201, 103, 0.42);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border-radius: 9999px; color: #fff;
+      transition: all 0.2s ease; cursor: pointer;
+    }
+    .glass-pill:hover { background: rgba(30, 52, 105, 0.85); border-color: var(--gold); }
+    .glass-pill:active { transform: scale(0.95); }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #fde08d 0%, #e09f2d 100%);
+      color: #2b1503; font-weight: 700;
+      border-radius: 9999px; border: 1px solid rgba(255,255,255,0.65);
+      box-shadow: 0 6px 20px rgba(224, 159, 45, 0.4);
+      transition: all 0.2s ease; cursor: pointer;
+    }
+    .gold-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .gold-btn:active { transform: scale(0.96); }
+
+    .crimson-btn {
+      background: linear-gradient(135deg, #d9354c 0%, #8a1526 100%);
+      color: #fff; font-weight: 600;
+      border-radius: 9999px; border: 1px solid rgba(246, 201, 103, 0.55);
+      box-shadow: 0 8px 24px rgba(155, 28, 46, 0.48);
+      transition: all 0.2s ease; cursor: pointer;
+    }
+    .crimson-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .crimson-btn:active { transform: scale(0.96); }
+
+    .scene {
+      position: fixed; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 68px 12px 16px;
+      opacity: 0; visibility: hidden;
+      transform: scale(1.03);
+      transition: opacity 0.65s ease, transform 0.65s ease, visibility 0.65s;
+      z-index: 10; overflow-y: auto;
+    }
+    .scene.active { opacity: 1; visibility: visible; transform: scale(1); z-index: 20; }
+
+    #s1Canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; transform: translate(-50%, -50%) scale(0.9); }
+      50% { opacity: 1; transform: translate(-50%, -50%) scale(1.18); }
+    }
+    .tree-star-btn {
+      position: absolute; transform: translate(-50%, -50%);
+      cursor: pointer; background: none; border: none; padding: 6px;
+      transition: transform 0.25s ease;
+    }
+    .tree-star-btn.unlit { animation: twinkle 1.9s ease-in-out infinite; }
+    .tree-star-btn.lit svg {
+      filter: drop-shadow(0 0 12px #fde047) drop-shadow(0 0 24px #f59e0b);
+      transform: scale(1.18);
+    }
+
+    @keyframes floatSoft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+    .float-soft { animation: floatSoft 3.2s ease-in-out infinite; }
+    @keyframes shakeX { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-8px)} 40%,80%{transform:translateX(8px)} }
+    .shake { animation: shakeX 0.4s ease; }
+
+    .golden-ticket {
+      background: linear-gradient(135deg, #fff9ec 0%, #f5dfb0 50%, #fff4d9 100%);
+      border: 2px solid #c98f29;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.55), inset 0 0 0 4px rgba(201,143,41,0.22);
+      color: #46171d; position: relative; overflow: hidden;
+    }
+    .notch-l, .notch-r {
+      position: absolute; top: 50%; width: 26px; height: 26px;
+      background: #0f1b3d; border: 2px solid #c98f29; border-radius: 50%; transform: translateY(-50%);
+    }
+    .notch-l { left: -14px; } .notch-r { right: -14px; }
+
+    .cabin-glass-overlay {
+      position: absolute; inset: 0; pointer-events: none; z-index: 6;
+      background:
+        radial-gradient(circle at 50% 46%, transparent 56%, rgba(16, 8, 6, 0.55) 86%, rgba(9, 4, 3, 0.92) 100%),
+        linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 28%, rgba(255,255,255,0.04) 65%, transparent 100%);
+    }
+
+    #tunnelCanvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+    @keyframes kenBurns { 0%{transform:scale(1)} 50%{transform:scale(1.06)} 100%{transform:scale(1)} }
+    .ken-burns { animation: kenBurns 8s ease-in-out infinite; }
+    @keyframes polaroidGlide {
+      0% { transform: translate(-50%, -50%) scale(0.82) rotate(var(--rs, -3deg)); opacity: 0; }
+      15% { transform: translate(-50%, -50%) scale(1) rotate(var(--rm, 0deg)); opacity: 1; }
+      80% { transform: translate(-50%, -50%) scale(1.02) rotate(var(--rm, 1deg)); opacity: 1; }
+      100% { transform: translate(-50%, -52%) scale(1.06) rotate(var(--re, 2deg)); opacity: 0; }
+    }
+    .warp-card {
+      position: absolute; left: 50%; top: 40%; z-index: 10; cursor: pointer;
+      animation: polaroidGlide 5.5s ease-in-out forwards;
+    }
+
+    .parchment-card {
+      background: linear-gradient(180deg, #fffbf2 0%, #f5e6c8 100%);
+      border: 2px solid #c99232;
+      box-shadow: 0 28px 65px rgba(0,0,0,0.6), inset 0 0 0 6px rgba(201,146,41,0.16);
+      color: #3a1f16;
+    }
+    @keyframes letterSlideUp {
+      0% { opacity: 0; transform: translateY(36px) scale(0.94); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .letter-enter { animation: letterSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes sealPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 10px 28px rgba(155,28,46,0.55), 0 0 0 0 rgba(246,201,103,0.6); }
+      50% { transform: scale(1.07); box-shadow: 0 12px 32px rgba(155,28,46,0.7), 0 0 0 12px rgba(246,201,103,0); }
+    }
+    .wax-seal-btn {
+      position: relative;
+      background: radial-gradient(circle at 32% 28%, #d43f52 0%, #9b1c2e 48%, #5e0c18 100%);
+      border: none;
+      border-radius: 52% 48% 55% 45% / 48% 54% 46% 52%;
+      box-shadow: 0 10px 24px rgba(45, 5, 12, 0.65), inset 0 3px 6px rgba(255, 210, 210, 0.35), inset 0 -6px 12px rgba(40, 2, 8, 0.7);
+      animation: sealPulse 2.2s ease-in-out infinite;
+      cursor: pointer;
+    }
+    .wax-seal-btn::before {
+      content: ''; position: absolute; inset: 10px; border-radius: 50%;
+      border: 2px solid rgba(253, 224, 141, 0.55);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.55), 0 1px 1px rgba(255, 220, 200, 0.25);
+      pointer-events: none;
+    }
+    @keyframes blinkCursor { 50% { opacity: 0; } }
+    .cursor-bar { display: inline-block; width: 2px; height: 1em; background: #9b1c2e; vertical-align: middle; margin-left: 2px; animation: blinkCursor 0.7s infinite; }
+
+    .wish-chip {
+      background: linear-gradient(135deg, rgba(255,251,242,0.95) 0%, rgba(244,225,184,0.9) 100%);
+      border: 1.5px solid #c99232;
+      color: #4a1d1f; border-radius: 14px;
+      padding: 10px 14px; font-size: 13px; font-weight: 600;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+      transition: all 0.22s ease; cursor: pointer; text-align: left;
+    }
+    .wish-chip.active, .wish-chip:hover {
+      background: linear-gradient(135deg, #b82136 0%, #7d1120 100%);
+      color: #fde08d; border-color: #fde08d;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(155, 28, 46, 0.38);
+    }
+
+    #globalSnow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 35; }
+    #tapFxCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 95; }
+    input, textarea { user-select: text; -webkit-user-select: text; }
+  </style>
+</head>
+<body>
+
+  <div id="introOverlay">
+    <div class="text-5xl mb-3 animate-bounce">🎁</div>
+    <p class="text-[11px] uppercase tracking-[0.28em] text-[#f6c967] mb-2">Dành riêng cho Quỳnh Anh · 14.04</p>
+    <h1 class="font-script text-5xl sm:text-6xl text-[#fde08d] mb-3">Đêm Noel Của Em</h1>
+    <p class="font-serif-display italic text-sm sm:text-base text-[#fff8d6]/85 max-w-xs mb-7">
+      Quỳnh Anh ơi, bật loa lên rồi chạm vào nút bên dưới để bắt đầu nhé...
+    </p>
+    <button id="startGiftBtn" class="crimson-btn px-8 py-3.5 text-base shadow-2xl">
+      ✨ Mở món quà đêm Noel
+    </button>
+  </div>
+
+  <audio id="customAudio" src="nhac.mp3" loop preload="auto"></audio>
+  <canvas id="globalSnow"></canvas>
+  <canvas id="tapFxCanvas"></canvas>
+
+  <header class="top-bar">
+    <div class="glass-pill px-3 py-1 flex items-center gap-1.5">
+      <span class="text-sm">🎄</span>
+      <span class="font-script text-lg sm:text-xl text-[#fde08d] leading-none pt-0.5">Gửi Quỳnh Anh</span>
+    </div>
+    <div class="flex items-center gap-1.5 flex-wrap justify-end">
+      <button id="heartRainBtn" class="glass-pill px-2.5 py-1 text-[11px] sm:text-xs">💖 Thả tim</button>
+      <button id="musicBtn" class="glass-pill px-2.5 py-1 text-[11px] sm:text-xs flex items-center gap-1">
+        <span id="musicEmoji">🔊</span>
+        <span id="musicTxt">Tắt nhạc</span>
+      </button>
+      <button id="replayBtn" class="glass-pill px-2.5 py-1 text-[11px] sm:text-xs">↺ Chơi lại</button>
+    </div>
+  </header>
+
+  <!-- ==================== SCENE 1: SANTA SLEIGH + 8 REINDEER -> PARACHUTE ==================== -->
+  <section id="scene1" class="scene active" style="padding:0;">
+    <canvas id="s1Canvas"></canvas>
+    <div class="relative z-20 w-full h-full flex flex-col justify-between pointer-events-none pt-16 sm:pt-14 pb-4 px-3">
+      <div class="flex items-start justify-between gap-2 max-w-xl mx-auto w-full">
+        <div class="glass-pill px-3 py-1.5 text-left pointer-events-none">
+          <p class="text-[10px] uppercase tracking-[0.2em] text-[#fde08d]">Cảnh 1 / 7 · Đêm Noel</p>
+          <p id="s1Status" class="text-xs font-semibold text-white">Đoàn xe 8 tuần lộc đang bay tới...</p>
+        </div>
+        <div class="glass-pill px-3 py-1.5 text-xs flex items-center gap-1.5 pointer-events-none">
+          <span>🌬️</span>
+          <span id="windReadout" class="text-[#fde08d] font-semibold">Êm nhẹ</span>
+        </div>
+      </div>
+      <div class="flex items-center justify-center gap-3 pointer-events-auto mb-1">
+        <button id="s1Left" class="glass-pill w-14 h-12 text-xl font-bold flex items-center justify-center shadow-lg">←</button>
+        <button id="s1Auto" class="crimson-btn px-6 h-12 text-sm sm:text-base shadow-lg">🪂 Nhảy dù / Tự hạ cánh</button>
+        <button id="s1Right" class="glass-pill w-14 h-12 text-xl font-bold flex items-center justify-center shadow-lg">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCENE 2: LIVING ROOM & DETAILED CHRISTMAS TREE ==================== -->
+  <section id="scene2" class="scene" style="background: radial-gradient(circle at 50% 45%, #471c26 0%, #1c0c13 70%, #090407 100%);">
+    <div class="w-full max-w-md flex flex-col items-center">
+      <div class="text-center mb-2">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-[#f6c967]">Cảnh 2 / 7 · Phòng Khách Giáng Sinh</p>
+        <h2 class="font-serif-display text-2xl sm:text-3xl font-bold">Thắp Sao Cây Thông</h2>
+        <div class="inline-block glass-pill px-3.5 py-1 text-xs text-[#fde08d] mt-1">
+          Chạm vào 5 ngôi sao nhỏ để đọc lời nhắn nhé (<span id="s2Count">0</span>/5)
+        </div>
+      </div>
+
+      <div class="relative w-full h-[372px] sm:h-[408px] rounded-3xl overflow-hidden border border-[#f6c967]/45 shadow-2xl"
+           style="background: radial-gradient(circle at 50% 42%, #682531 0%, #31121a 62%, #14070b 100%);">
+        <div id="treeFullGlow" class="absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,rgba(253,224,71,0.44),transparent_64%)] opacity-0 transition-opacity duration-1000 pointer-events-none"></div>
+        <div class="absolute top-0 left-0 w-10 h-44 bg-gradient-to-b from-[#7f1726] to-[#460a13] rounded-br-3xl opacity-90 border-r border-[#f6c967]/25"></div>
+        <div class="absolute top-0 right-0 w-10 h-44 bg-gradient-to-b from-[#7f1726] to-[#460a13] rounded-bl-3xl opacity-90 border-l border-[#f6c967]/25"></div>
+        <div class="absolute top-6 right-5 w-24 h-28 rounded-xl border-4 border-[#6c3e26] bg-[#0c1c3b] overflow-hidden shadow-inner">
+          <div class="absolute top-2 right-3 w-6 h-6 rounded-full bg-[#fff5cf] shadow-[0_0_14px_#fff5cf]"></div>
+          <div class="absolute inset-x-0 top-1/2 h-1 bg-[#6c3e26]"></div>
+          <div class="absolute inset-y-0 left-1/2 w-1 bg-[#6c3e26]"></div>
+          <div class="absolute bottom-0 inset-x-0 h-3 bg-[#e2edf8] rounded-t-full"></div>
+        </div>
+        <div class="absolute bottom-11 left-3 w-24 h-24 flex flex-col items-center">
+          <div class="w-full h-3 rounded-t-md bg-[#7c3f2c] border border-[#f6c967]/30 flex justify-around px-1">
+            <span class="text-[10px] translate-y-1.5">🧦</span>
+            <span class="text-[10px] translate-y-1.5">🧦</span>
+          </div>
+          <div class="w-[92%] flex-1 rounded-t-lg bg-[#56211b] border-x-2 border-t-2 border-[#7c3f2c] flex items-end justify-center pb-1">
+            <div class="w-14 h-12 rounded-t-full bg-[#1a0a08] flex items-end justify-center overflow-hidden shadow-[inset_0_0_14px_rgba(251,146,60,0.75)]">
+              <span class="text-2xl animate-pulse">🔥</span>
+            </div>
+          </div>
+        </div>
+        <div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-72 h-9 rounded-full bg-[radial-gradient(circle,#9b1c2e_0%,#5c101b_72%,transparent_100%)] border border-[#f6c967]/30 opacity-85"></div>
+        <div class="absolute bottom-0 inset-x-0 h-11 bg-gradient-to-t from-[#210f0a] to-[#4a2519] border-t border-[#f6c967]/25 -z-0"></div>
+        <div class="absolute bottom-8 left-[24%] w-8 h-8 rounded-md bg-[#cf2b42] border border-[#fde08d]/70 shadow-md flex items-center justify-center text-[10px]">🎀</div>
+        <div class="absolute bottom-7 right-[23%] w-10 h-9 rounded-md bg-[#1d4ed8] border border-[#fde08d]/70 shadow-md flex items-center justify-center text-xs">🎁</div>
+
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 w-64 h-80 z-10">
+          <svg viewBox="0 0 220 260" class="w-full h-full drop-shadow-2xl">
+            <defs>
+              <linearGradient id="treeGrad1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#22c55e"/>
+                <stop offset="100%" stop-color="#14532d"/>
+              </linearGradient>
+              <linearGradient id="treeGrad2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#16a34a"/>
+                <stop offset="100%" stop-color="#0f3d22"/>
+              </linearGradient>
+            </defs>
+            <rect x="92" y="216" width="36" height="38" rx="5" fill="#5c3621" stroke="#c98f29" stroke-width="1.5"/>
+            <ellipse cx="110" cy="252" rx="34" ry="6" fill="rgba(0,0,0,0.35)"/>
+
+            <!-- 4 tầng lá thông xếp lớp + phủ tuyết mịn -->
+            <polygon points="110,16 44,86 176,86" fill="url(#treeGrad1)"/>
+            <polygon points="110,44 32,126 188,126" fill="url(#treeGrad2)"/>
+            <polygon points="110,80 20,174 200,174" fill="url(#treeGrad1)"/>
+            <polygon points="110,118 8,224 212,224" fill="url(#treeGrad2)"/>
+
+            <path d="M56,76 Q82,66 110,76 Q138,66 164,76" fill="none" stroke="#f1f5f9" stroke-width="4" stroke-linecap="round" opacity="0.72"/>
+            <path d="M40,118 Q76,106 110,118 Q144,106 180,118" fill="none" stroke="#f1f5f9" stroke-width="4.5" stroke-linecap="round" opacity="0.68"/>
+            <path d="M26,166 Q68,152 110,166 Q152,152 194,166" fill="none" stroke="#f1f5f9" stroke-width="5" stroke-linecap="round" opacity="0.62"/>
+            <path d="M16,214 Q62,200 110,214 Q158,200 204,214" fill="none" stroke="#f1f5f9" stroke-width="5.5" stroke-linecap="round" opacity="0.58"/>
+
+            <!-- Dây kim tuyến vàng -->
+            <path d="M62,78 Q110,104 158,78" fill="none" stroke="#f6c967" stroke-width="2.8" stroke-dasharray="5 3"/>
+            <path d="M44,122 Q110,154 176,122" fill="none" stroke="#fde08d" stroke-width="3" stroke-dasharray="5 3"/>
+            <path d="M30,172 Q110,206 190,172" fill="none" stroke="#f6c967" stroke-width="3.2" stroke-dasharray="5 3"/>
+            <path d="M18,218 Q110,244 202,218" fill="none" stroke="#fde08d" stroke-width="3.4" stroke-dasharray="5 3"/>
+
+            <!-- Quả châu & nơ trang trí -->
+            <circle cx="82" cy="112" r="6.5" fill="#cf2b42" stroke="#fde08d" stroke-width="1"/>
+            <circle cx="142" cy="108" r="6.5" fill="#38bdf8" stroke="#fff" stroke-width="1"/>
+            <circle cx="62" cy="164" r="7.5" fill="#f6c967" stroke="#fff" stroke-width="1"/>
+            <circle cx="158" cy="160" r="7.5" fill="#cf2b42" stroke="#fde08d" stroke-width="1"/>
+            <circle cx="110" cy="196" r="8" fill="#fb7185" stroke="#fde08d" stroke-width="1.2"/>
+            <circle cx="48" cy="212" r="7" fill="#f6c967"/>
+            <circle cx="174" cy="212" r="7" fill="#38bdf8"/>
+
+            <!-- Nơ ruy băng đỏ ở thân thông -->
+            <path d="M110,136 L98,128 L101,144 Z M110,136 L122,128 L119,144 Z" fill="#cf2b42" stroke="#fde08d" stroke-width="0.9"/>
+            <circle cx="110" cy="136" r="3.5" fill="#fde08d"/>
+
+            <!-- Ngôi sao đỉnh cây thông -->
+            <polygon points="110,0 116,13 130,13 119,21 123,35 110,27 97,35 101,21 90,13 104,13" fill="#fde08d" stroke="#fff" stroke-width="1.4"/>
+
+            <!-- Đèn nháy 5 mức tương ứng 5 ngôi sao -->
+            <circle class="tree-bulb" data-b="1" cx="76" cy="82" r="4.2" fill="#fde08d"/>
+            <circle class="tree-bulb" data-b="1" cx="110" cy="92" r="4.4" fill="#fffbeb"/>
+            <circle class="tree-bulb" data-b="1" cx="144" cy="82" r="4.2" fill="#fde08d"/>
+            <circle class="tree-bulb" data-b="2" cx="56" cy="134" r="4.4" fill="#fda4af"/>
+            <circle class="tree-bulb" data-b="2" cx="92" cy="146" r="4.4" fill="#fde08d"/>
+            <circle class="tree-bulb" data-b="3" cx="128" cy="146" r="4.4" fill="#fde08d"/>
+            <circle class="tree-bulb" data-b="3" cx="164" cy="134" r="4.4" fill="#fda4af"/>
+            <circle class="tree-bulb" data-b="4" cx="40" cy="190" r="4.6" fill="#fde08d"/>
+            <circle class="tree-bulb" data-b="4" cx="84" cy="206" r="4.6" fill="#38bdf8"/>
+            <circle class="tree-bulb" data-b="5" cx="136" cy="206" r="4.6" fill="#fda4af"/>
+            <circle class="tree-bulb" data-b="5" cx="180" cy="190" r="4.6" fill="#fde08d"/>
+          </svg>
+          <button class="tree-star-btn unlit" data-idx="0" style="left:46%;top:31%;"><svg width="36" height="36" viewBox="0 0 24 24" fill="#94a3b8" stroke="#fde08d" stroke-width="1.4"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+          <button class="tree-star-btn unlit" data-idx="1" style="left:31%;top:49%;"><svg width="36" height="36" viewBox="0 0 24 24" fill="#94a3b8" stroke="#fde08d" stroke-width="1.4"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+          <button class="tree-star-btn unlit" data-idx="2" style="left:69%;top:57%;"><svg width="36" height="36" viewBox="0 0 24 24" fill="#94a3b8" stroke="#fde08d" stroke-width="1.4"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+          <button class="tree-star-btn unlit" data-idx="3" style="left:26%;top:76%;"><svg width="36" height="36" viewBox="0 0 24 24" fill="#94a3b8" stroke="#fde08d" stroke-width="1.4"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+          <button class="tree-star-btn unlit" data-idx="4" style="left:63%;top:79%;"><svg width="36" height="36" viewBox="0 0 24 24" fill="#94a3b8" stroke="#fde08d" stroke-width="1.4"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+        </div>
+      </div>
+
+      <div class="w-full mt-2.5 glass-pill rounded-2xl px-4 py-2.5 text-center min-h-[60px] flex items-center justify-center">
+        <p id="s2Quote" class="font-serif-display italic text-sm sm:text-base text-[#fff8d6]">Chạm từng ngôi sao để thắp sáng đêm Noel nhé...</p>
+      </div>
+      <button id="s2NextBtn" onclick="goToScene(3)" class="hidden gold-btn mt-3 px-7 py-2.5 text-sm sm:text-base">Tiếp tục mở quà →</button>
+    </div>
+  </section>
+
+  <!-- ==================== SCENE 3: GIFT BOX & PASSCODE 14/04 ==================== -->
+  <section id="scene3" class="scene" style="background: radial-gradient(circle at 50% 25%, #1d356b 0%, #0f1b3d 55%, #070b1a 100%);">
+    <div class="w-full max-w-md flex flex-col items-center">
+      <div class="text-center mb-3">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-[#f6c967]">Cảnh 3 / 7 · Món Quà Bí Mật</p>
+        <h2 class="font-serif-display text-2xl sm:text-3xl font-bold">Hộp Quà Đêm Noel</h2>
+      </div>
+
+      <div id="s3GiftView" class="flex flex-col items-center">
+        <div class="float-soft relative w-52 h-52 flex items-center justify-center">
+          <svg viewBox="0 0 210 210" class="w-full h-full drop-shadow-[0_22px_40px_rgba(207,43,66,0.55)]">
+            <rect x="30" y="88" width="150" height="98" rx="14" fill="#9b1c2e" stroke="#f6c967" stroke-width="2.5"/>
+            <rect x="90" y="88" width="30" height="98" fill="#f6c967"/>
+            <rect x="20" y="58" width="170" height="34" rx="9" fill="#cf2b42" stroke="#f6c967" stroke-width="2.5"/>
+            <rect x="90" y="58" width="30" height="34" fill="#fde08d"/>
+            <path d="M105,58 C72,18 38,42 78,58 Z" fill="#f6c967"/>
+            <path d="M105,58 C138,18 172,42 132,58 Z" fill="#f6c967"/>
+            <circle cx="105" cy="55" r="11" fill="#c98f29"/>
+          </svg>
+          <div class="absolute bottom-7 right-0 bg-[#fcf5e6] text-[#9b1c2e] border-2 border-[#c98f29] px-4 py-1.5 rounded-lg shadow-xl rotate-6 font-serif-display font-bold text-lg">A &amp; M</div>
+        </div>
+        <button id="openGiftBtn" class="crimson-btn mt-4 px-8 py-3 text-base">Mở quà của em →</button>
+      </div>
+
+      <div id="s3Keypad" class="hidden w-full max-w-[316px] bg-[#0d1936]/92 backdrop-blur-xl border border-[#f6c967]/45 rounded-3xl p-5 shadow-2xl">
+        <p class="text-center text-sm font-semibold text-[#fde08d]">Ngày mà ta bắt đầu là ngày nào?</p>
+        <p class="text-center text-xs text-white/60 mt-0.5 mb-3">Định dạng DD/MM</p>
+        <div id="pinDisplay" class="h-12 rounded-xl bg-[#070b1a] border border-[#f6c967]/50 flex items-center justify-center text-2xl font-bold tracking-[0.25em] text-[#fde08d] mb-2">_ _ / _ _</div>
+        <p id="pinError" class="text-center text-xs text-[#fda4af] h-4 mb-2"></p>
+        <div class="grid grid-cols-3 gap-2.5">
+          <button class="pin-btn glass-pill h-12 text-lg font-semibold" data-k="1">1</button>
+          <button class="pin-btn glass-pill h-12 text-lg font-semibold" data-k="2">2</button>
+          <button class="pin-btn glass-pill h-12 text-lg font-semibold" data-k="3">3</button>
+          <button class="pin-btn glass-pill h-12 text-lg font-semibold" data-k="4">4</button>
+          <button class="pin-btn glass-pill h-12 text-lg font-semibold" data-k="5">5</button>
+          <button class="pin-btn glass-pill h-12 text-lg font-semibold" data-k="6">6</button>
+          <button class="pin-btn glass-pill h-12 text-lg font-semibold" data-k="7">7</button>
+          <button class="pin-btn glass-pill h-12 text-lg font-semibold" data-k="8">8</button>
+          <button class="pin-btn glass-pill h-12 text-lg font-semibold" data-k="9">9</button>
+          <button class="pin-btn glass-pill h-12 text-xs font-semibold" data-k="clear">Xóa</button>
+          <button class="pin-btn glass-pill h-12 text-lg font-semibold" data-k="0">0</button>
+          <button class="pin-btn gold-btn h-12 text-xs font-bold" data-k="ok">OK</button>
+        </div>
+      </div>
+
+      <div id="s3Ticket" class="hidden w-full flex flex-col items-center">
+        <div class="golden-ticket w-full max-w-sm rounded-2xl p-6 text-center">
+          <div class="notch-l"></div><div class="notch-r"></div>
+          <p class="text-[11px] uppercase tracking-[0.26em] text-[#9b1c2e] font-bold">✦ VÉ THÔNG HÀNH ✦</p>
+          <h3 class="font-script text-4xl text-[#9b1c2e] my-1">Đêm Noel của em</h3>
+          <div class="border-t border-dashed border-[#c98f29] my-3"></div>
+          <div class="flex justify-between items-center text-left px-2">
+            <div><p class="text-[10px] uppercase tracking-wider text-[#784b2a]">Hành khách</p><p class="font-serif-display text-xl font-bold text-[#3d151b]">Quỳnh Anh</p></div>
+            <div class="text-right"><p class="text-[10px] uppercase tracking-wider text-[#784b2a]">Ngày bắt đầu</p><p class="font-serif-display text-xl font-bold text-[#9b1c2e]">14 / 04</p></div>
+          </div>
+          <div class="border-t border-dashed border-[#c98f29] my-3"></div>
+          <p class="text-[10px] uppercase tracking-wider text-[#784b2a]">Thời gian đã bên nhau</p>
+          <p id="loveCounterTicket" class="font-serif-display font-bold text-sm sm:text-base text-[#9b1c2e] mt-0.5 tabular-nums">-- ngày · --:--:--</p>
+          <p class="text-[11px] font-semibold tracking-widest text-[#784b2a] mt-2">MÃ VÉ: A &amp; M · 14.04</p>
+        </div>
+        <button onclick="goToScene(4)" class="gold-btn mt-6 px-8 py-3 text-base">🚂 Ra trạm tàu đêm →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCENE 4: 6-UNIT DECORATED CHRISTMAS TRAIN ==================== -->
+  <section id="scene4" class="scene" style="padding:0; background:#040814;">
+    <canvas id="trainCanvas" class="absolute inset-0 w-full h-full"></canvas>
+    <div class="cabin-glass-overlay"></div>
+    <div class="relative z-20 w-full h-full flex flex-col justify-between pt-16 pb-4 px-3 pointer-events-none">
+      <div class="max-w-md mx-auto w-full flex items-center justify-between gap-2">
+        <div class="glass-pill px-3.5 py-1.5 text-left">
+          <p class="text-[10px] uppercase tracking-[0.22em] text-[#fde08d]">Cảnh 4 / 7 · Noel Express</p>
+          <p class="font-serif-display italic text-xs sm:text-sm text-[#fff8d6]">Đoàn tàu rực đèn &amp; vòng nguyệt quế xuyên tuyết...</p>
+        </div>
+        <div class="glass-pill px-3 py-1.5 text-[11px] text-[#fde08d] font-semibold tabular-nums shrink-0">
+          <span id="loveCounterTrain">-- ngày</span>
+        </div>
+      </div>
+      <div class="max-w-md mx-auto w-full flex flex-col items-center gap-2 pointer-events-auto">
+        <div class="flex items-center gap-2 flex-wrap justify-center">
+          <button id="trainBoostBtn" class="glass-pill px-3.5 py-1.5 text-xs">⚡ Tăng tốc</button>
+          <button id="trainWhistleBtn" class="glass-pill px-3.5 py-1.5 text-xs">🔔 Kéo còi</button>
+          <button onclick="goToScene(5)" class="crimson-btn px-5 py-2 text-xs sm:text-sm shadow-xl">
+            ✨ Vào đường hầm ký ức →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCENE 5: 3D MEMORY TUNNEL ==================== -->
+  <section id="scene5" class="scene" style="padding:0; background:#070b1a;">
+    <canvas id="tunnelCanvas"></canvas>
+    <div id="polaroidLayer" class="absolute inset-0 overflow-hidden z-10"></div>
+    <div class="relative z-20 mt-auto mb-5 px-4 w-full flex flex-col items-center gap-2">
+      <div class="bg-[#070b1a]/80 backdrop-blur-md border border-[#f6c967]/45 rounded-2xl px-5 py-3 max-w-md w-full text-center shadow-2xl">
+        <p class="text-[10px] uppercase tracking-[0.24em] text-[#f6c967]">Cảnh 5 / 7 · Đường Hầm Ký Ức · A &amp; M · 14/04</p>
+        <p id="s5Subtitle" class="font-serif-display italic text-sm sm:text-base text-[#fff8d6] mt-1">“Mọi kỷ niệm đều đưa anh về bên em...”</p>
+        <div class="flex items-center justify-center gap-2 mt-2.5 flex-wrap">
+          <button onclick="toggleTunnelPause()" id="tunnelPauseBtn" class="glass-pill px-3 py-1.5 text-[11px]">⏸ Dừng</button>
+          <button onclick="goToScene(6)" class="gold-btn px-5 py-1.5 text-xs sm:text-sm">🏮 Thả đèn điều ước →</button>
+        </div>
+      </div>
+    </div>
+    <div id="polaroidLightbox" class="hidden fixed inset-0 z-[90] bg-black/82 backdrop-blur-md flex items-center justify-center p-4">
+      <div class="relative bg-[#fcf5e6] text-[#3a1f16] rounded-2xl p-4 pb-5 max-w-sm w-full border-2 border-[#f6c967] text-center">
+        <button onclick="closeLightbox()" class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-[#9b1c2e] text-white border border-[#f6c967] font-bold flex items-center justify-center cursor-pointer">✕</button>
+        <div id="lbMedia" class="w-full aspect-[4/5] rounded-xl overflow-hidden bg-[#1a1026] flex items-center justify-center mb-3"></div>
+        <p id="lbTitle" class="font-serif-display font-bold text-lg text-[#9b1c2e]"></p>
+        <p id="lbCaption" class="font-serif-display italic text-sm text-[#5c3621] mt-1"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCENE 6: LARGE STORYTELLING SKY LANTERNS ==================== -->
+  <section id="scene6" class="scene" style="padding:0; background: radial-gradient(circle at 50% 85%, #4a1e2b 0%, #19183d 52%, #050814 100%); cursor: pointer;">
+    <div id="lanternLayer" class="absolute inset-0 overflow-hidden"></div>
+    <div class="relative z-20 w-full max-w-md px-4 flex flex-col items-center text-center pointer-events-none">
+      <p class="text-[11px] uppercase tracking-[0.26em] text-[#f6c967] mb-1">Cảnh 6 / 7 · Bầu Trời Điều Ước</p>
+      <h2 class="font-script text-4xl sm:text-5xl text-[#fde08d] drop-shadow mb-1.5">Thả Đèn Lồng Kỷ Niệm</h2>
+      <p id="lanternStoryText" class="font-serif-display italic text-xs sm:text-sm text-[#fff8d6]/92 min-h-[42px] flex items-center justify-center px-2 mb-2.5">
+        Chạm vào bầu trời (hoặc từng mốc bên dưới) để thả đèn lớn mang câu chuyện của hai đứa nhé...
+      </p>
+
+      <div id="lanternChips" class="flex flex-wrap items-center justify-center gap-1.5 mb-3 pointer-events-auto">
+        <button class="lantern-chip" data-i="0">1. Ngày 14/04</button>
+        <button class="lantern-chip" data-i="1">2. Góc quán quen</button>
+        <button class="lantern-chip" data-i="2">3. Đêm dạo phố</button>
+        <button class="lantern-chip" data-i="3">4. Cái ôm sau giận</button>
+        <button class="lantern-chip" data-i="4">5. Mùa Noel tới</button>
+      </div>
+
+      <div class="glass-pill px-4 py-1.5 text-xs text-[#fde08d] font-semibold mb-3">
+        Đã thả: <span id="lanternCount">0</span> / 5 chiếc đèn · Chạm vào đèn để đọc lại
+      </div>
+
+      <div class="flex items-center gap-2 pointer-events-auto flex-wrap justify-center">
+        <button id="lanternPairBtn" onclick="event.stopPropagation(); launchPairLantern();" class="hidden glass-pill px-4 py-2 text-xs text-[#fde08d]">
+          🏮 Thả đèn đôi A ♥ M
+        </button>
+        <button id="lanternNextBtn" onclick="event.stopPropagation(); goToScene(7);" class="hidden gold-btn px-7 py-2.5 text-sm shadow-2xl">
+          💌 Mở phong bì A ♥ M →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCENE 7: ENVELOPE + LETTER + WISH BOX ==================== -->
+  <section id="scene7" class="scene" style="background: radial-gradient(circle at 50% 25%, #2b1822 0%, #120b18 70%, #070b1a 100%);">
+    <div class="w-full max-w-md flex flex-col items-center">
+      <div id="envelopeView" class="w-full flex flex-col items-center text-center">
+        <p class="text-[11px] uppercase tracking-[0.24em] text-[#f6c967] mb-3">Cảnh 7 / 7 · Bức Thư Bí Mật</p>
+        <div class="relative w-full max-w-[340px] h-[230px] rounded-2xl border-2 border-[#c99232] shadow-[0_28px_65px_rgba(0,0,0,0.65)] overflow-hidden flex items-center justify-center"
+             style="background: linear-gradient(155deg, #fffbf2 0%, #f1dec0 100%);">
+          <svg viewBox="0 0 340 150" class="absolute top-0 left-0 w-full h-[145px] pointer-events-none">
+            <polygon points="0,0 340,0 170,132" fill="#e6cfa8" stroke="#c99232" stroke-width="2"/>
+          </svg>
+          <p class="absolute bottom-4 inset-x-0 text-[11px] tracking-[0.22em] uppercase text-[#784b2a] font-semibold">Gửi Quỳnh Anh ♥</p>
+          <button id="breakSealBtn" class="wax-seal-btn relative z-10 w-24 h-24 flex flex-col items-center justify-center text-[#fde08d] mt-3">
+            <span class="font-serif-display font-bold text-xl tracking-wider leading-none drop-shadow-[0_1px_2px_rgba(0,0,0,0.7)]">A ♥ M</span>
+            <span class="text-[9px] uppercase tracking-widest mt-1 text-[#fff8d6]/90">Bóc mở</span>
+          </button>
+        </div>
+        <p class="font-serif-display italic text-sm text-[#fde08d]/90 mt-4">Chạm vào con dấu sáp để mở bức thư của anh nhé...</p>
+      </div>
+
+      <div id="letterCardView" class="hidden parchment-card w-full rounded-3xl p-6 sm:p-7 text-center letter-enter">
+        <div class="mx-auto w-20 h-20 rounded-full bg-[#9b1c2e] border-2 border-[#f6c967] shadow-xl flex items-center justify-center mb-2.5">
+          <span class="font-serif-display font-bold text-xl text-[#fde08d] tracking-wider">A ♥ M</span>
+        </div>
+        <p class="text-[11px] uppercase tracking-[0.26em] text-[#9b1c2e] font-bold">Đêm Noel Của Em · 14.04</p>
+        <p id="loveCounterLetter" class="text-[11px] font-semibold text-[#784b2a] mt-1 tabular-nums">Đã bên nhau -- ngày · --:--:--</p>
+        <p id="letterPageLabel" class="text-xs text-[#784b2a]/80 mt-0.5">1 / 5</p>
+        <div class="border-t border-dashed border-[#c99232]/60 my-3.5"></div>
+        <div class="min-h-[145px] sm:min-h-[160px] flex items-center justify-center px-1">
+          <p id="letterBody" style="white-space: pre-line;" class="font-serif-display italic text-base sm:text-lg leading-relaxed text-[#3a1f16]"></p>
+        </div>
+        <div class="border-t border-dashed border-[#c99232]/60 my-3.5"></div>
+        <div id="letterDots" class="flex items-center justify-center gap-1.5 mb-3.5"></div>
+        <div class="flex items-center justify-between gap-2">
+          <button id="letterPrev" class="px-4 py-2 rounded-full border border-[#c99232] text-[#5c3621] text-xs sm:text-sm font-semibold cursor-pointer">← Trang trước</button>
+          <button id="letterNext" class="crimson-btn px-5 py-2 text-xs sm:text-sm">Trang sau →</button>
+        </div>
+        <button id="openWishBtn" class="hidden w-full gold-btn mt-3.5 py-2.5 text-sm shadow-lg">🎁 Mở hộp điều ước đêm Noel</button>
+        <div class="flex items-center justify-center gap-2 mt-3.5 flex-wrap">
+          <button id="letterMusicBtn" class="px-3 py-1.5 rounded-full bg-[#3a1f16]/10 border border-[#c99232]/50 text-[#5c3621] text-xs font-semibold cursor-pointer">🔇 Tắt nhạc</button>
+          <button id="letterRereadBtn" class="px-3 py-1.5 rounded-full bg-[#3a1f16]/10 border border-[#c99232]/50 text-[#5c3621] text-xs font-semibold cursor-pointer">↺ Đọc lại</button>
+          <button id="savePngBtn" class="gold-btn px-4 py-1.5 text-xs">💾 Lưu thiệp</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="wishModal" class="hidden fixed inset-0 z-[92] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+      <div class="relative parchment-card w-full max-w-sm rounded-3xl p-5 text-center">
+        <button onclick="closeWishModal()" class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-[#9b1c2e] text-white border border-[#f6c967] font-bold flex items-center justify-center cursor-pointer">✕</button>
+        <p class="text-[10px] uppercase tracking-[0.24em] text-[#9b1c2e] font-bold">✦ ĐẶC QUYỀN ĐÊM NOEL ✦</p>
+        <h3 class="font-script text-3xl text-[#9b1c2e] my-1">Hộp điều ước của em</h3>
+        <p class="text-xs text-[#5c3621] mb-3">Chọn 1 phiếu đặc quyền hoặc tự viết điều ước nhé:</p>
+        <div id="wishOptions" class="flex flex-col gap-2 mb-3">
+          <button class="wish-chip active" data-w="1 buổi đi ăn Pizza 4P's cùng anh">🍕 1 buổi đi ăn Pizza 4P's cùng anh</button>
+          <button class="wish-chip" data-w="1 ly Starbucks tùy chọn">☕ 1 ly Starbucks tùy chọn</button>
+          <button class="wish-chip" data-w="1 buổi dạo phố & chụp ảnh thật xinh">📸 1 buổi dạo phố & chụp ảnh thật xinh</button>
+          <button class="wish-chip" data-w="1 cái ôm thật chặt không buông">🤗 1 cái ôm thật chặt không buông</button>
+        </div>
+        <input id="customWishInput" type="text" placeholder="Hoặc tự gõ điều ước của em ở đây..."
+               class="w-full px-3.5 py-2 rounded-xl bg-white/80 border border-[#c99232] text-sm text-[#3a1f16] outline-none focus:ring-2 focus:ring-[#9b1c2e]/40 mb-3">
+        <div id="wishResultBox" class="hidden rounded-xl bg-[#9b1c2e]/10 border border-[#9b1c2e]/30 p-3 mb-3">
+          <p class="text-xs font-semibold text-[#9b1c2e]">✨ Điều ước đã được gửi thành công!</p>
+          <p id="wishResultText" class="font-serif-display italic text-sm text-[#3a1f16] mt-0.5"></p>
+        </div>
+        <div class="flex items-center justify-center gap-2">
+          <button id="sendWishBtn" class="crimson-btn px-5 py-2 text-xs sm:text-sm">✨ Gửi điều ước</button>
+          <button id="saveWishPngBtn" class="hidden gold-btn px-4 py-2 text-xs sm:text-sm">💾 Lưu phiếu ước</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] px-4 py-2 rounded-full bg-[#070b1a]/92 border border-[#f6c967]/60 text-[#fde08d] text-xs sm:text-sm shadow-2xl pointer-events-none opacity-0 transition-opacity duration-300 text-center max-w-[90vw]"></div>
+
+  <script>
+    var curScene = 1;
+    let toastTO = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.style.opacity = '1';
+      clearTimeout(toastTO);
+      toastTO = setTimeout(() => { t.style.opacity = '0'; }, 2800);
+    }
+
+    const startLove = new Date(2025, 3, 14, 0, 0, 0);
+    function updateLoveCounter() {
+      const diff = Math.max(0, Date.now() - startLove.getTime());
+      const days = Math.floor(diff / 86400000);
+      const hrs = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+      const pad = n => String(n).padStart(2, '0');
+      const txt = `${days} ngày · ${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+      const tEl = document.getElementById('loveCounterTicket');
+      const lEl = document.getElementById('loveCounterLetter');
+      const trEl = document.getElementById('loveCounterTrain');
+      if (tEl) tEl.textContent = txt;
+      if (lEl) lEl.textContent = `Đã bên nhau ${txt}`;
+      if (trEl) trEl.textContent = `${days} ngày`;
+    }
+    setInterval(updateLoveCounter, 1000);
+    updateLoveCounter();
+
+    const fxCanvas = document.getElementById('tapFxCanvas');
+    const fxCtx = fxCanvas.getContext('2d');
+    let fxParticles = [];
+    function resizeFx() { fxCanvas.width = window.innerWidth; fxCanvas.height = window.innerHeight; }
+    resizeFx();
+
+    function spawnTapBurst(x, y, count = 8) {
+      const symbols = ['♥', '❄', '✦', '❤'];
+      const colors = ['#fde08d', '#fda4af', '#cf2b42', '#fff8d6'];
+      for (let i = 0; i < count; i++) {
+        const ang = Math.random() * Math.PI * 2, spd = Math.random() * 3.2 + 1.2;
+        fxParticles.push({ x, y, vx: Math.cos(ang)*spd, vy: Math.sin(ang)*spd - 1.2, life: 1, decay: 0.018 + Math.random()*0.015, size: 11 + Math.random()*9, sym: symbols[Math.floor(Math.random()*symbols.length)], col: colors[Math.floor(Math.random()*colors.length)] });
+      }
+    }
+    function spawnFireworks() {
+      const w = fxCanvas.width, h = fxCanvas.height;
+      for (let b = 0; b < 5; b++) setTimeout(() => spawnTapBurst(w*(0.2+Math.random()*0.6), h*(0.2+Math.random()*0.4), 26), b*220);
+    }
+    window.addEventListener('pointerdown', (e) => {
+      if (curScene === 1 && e.target.id === 's1Canvas') return;
+      spawnTapBurst(e.clientX, e.clientY, 7);
+    });
+    (function loopFx(){
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      for (let i = fxParticles.length - 1; i >= 0; i--) {
+        const p = fxParticles[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.06; p.life -= p.decay;
+        if (p.life <= 0) { fxParticles.splice(i, 1); continue; }
+        fxCtx.globalAlpha = p.life; fxCtx.fillStyle = p.col; fxCtx.font = `${p.size}px sans-serif`; fxCtx.textAlign = 'center'; fxCtx.fillText(p.sym, p.x, p.y);
+      }
+      fxCtx.globalAlpha = 1; requestAnimationFrame(loopFx);
+    })();
+
+    const gSnow = document.getElementById('globalSnow');
+    const gCtx = gSnow.getContext('2d');
+    let gFlakes = [];
+    function initGlobalSnow() {
+      gSnow.width = window.innerWidth; gSnow.height = window.innerHeight;
+      gFlakes = Array.from({ length: 55 }, () => ({ x: Math.random()*gSnow.width, y: Math.random()*gSnow.height, r: Math.random()*2.2+0.8, sy: Math.random()*0.9+0.4, sx: Math.random()*0.5-0.25, a: Math.random()*0.55+0.25 }));
+    }
+    (function loopSnow(){
+      gCtx.clearRect(0, 0, gSnow.width, gSnow.height);
+      if (curScene !== 1 && curScene !== 4) {
+        for (const f of gFlakes) {
+          f.y += f.sy; f.x += f.sx;
+          if (f.y > gSnow.height + 5) { f.y = -5; f.x = Math.random()*gSnow.width; }
+          gCtx.fillStyle = `rgba(255,250,240,${f.a})`; gCtx.beginPath(); gCtx.arc(f.x, f.y, f.r, 0, Math.PI*2); gCtx.fill();
+        }
+      }
+      requestAnimationFrame(loopSnow);
+    })();
+
+    let audioCtx = null, musicOn = true, usingMp3 = true, mclTimer = null, mclStep = 0;
+    const customAudio = document.getElementById('customAudio');
+    customAudio.addEventListener('error', () => { usingMp3 = false; });
+    const mclMelody = [587.33, 659.25, 698.46, 783.99, 523.25, 440, 392, 349.23, 392, 440, 587.33, 523.25, 440, 392, 349.23, 392];
+    function ensureAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+    function playTone(freq, dur = 0.55, vol = 0.04, type = 'triangle') {
+      if (!audioCtx) return;
+      const t = audioCtx.currentTime, o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = type; o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + dur + 0.04);
+    }
+    function loopFallbackMusic() {
+      if (!musicOn || usingMp3) return;
+      playTone(mclMelody[mclStep % mclMelody.length], 0.9, 0.045, 'triangle');
+      mclStep++; mclTimer = setTimeout(loopFallbackMusic, 600);
+    }
+    function syncMusicUI() {
+      document.getElementById('musicEmoji').textContent = musicOn ? '🔊' : '🔇';
+      document.getElementById('musicTxt').textContent = musicOn ? 'Tắt nhạc' : 'Bật nhạc';
+      document.getElementById('letterMusicBtn').textContent = musicOn ? '🔇 Tắt nhạc' : '🔊 Bật nhạc';
+    }
+    function tryStartMusic() {
+      if (!musicOn) return;
+      if (usingMp3) customAudio.play().catch(() => {});
+      else { ensureAudio(); clearTimeout(mclTimer); loopFallbackMusic(); }
+      syncMusicUI();
+    }
+    function toggleMusic() {
+      ensureAudio(); musicOn = !musicOn; clearTimeout(mclTimer);
+      if (usingMp3) { if (musicOn) customAudio.play().catch(() => {}); else customAudio.pause(); }
+      else if (musicOn) loopFallbackMusic();
+      syncMusicUI();
+    }
+    ['pointerdown', 'touchstart', 'keydown'].forEach(ev => {
+      window.addEventListener(ev, () => { if (musicOn && usingMp3 && customAudio.paused) customAudio.play().catch(() => {}); }, { once: true });
+    });
+    document.getElementById('musicBtn').addEventListener('click', toggleMusic);
+    document.getElementById('letterMusicBtn').addEventListener('click', toggleMusic);
+
+    function goToScene(n) {
+      curScene = Math.max(1, Math.min(7, n));
+      document.querySelectorAll('.scene').forEach((el, i) => el.classList.toggle('active', i + 1 === curScene));
+      if (curScene === 1) { resetS1(); drawS1(); }
+      if (curScene === 4) startTrain(); else stopTrain();
+      if (curScene === 5) startTunnel(); else stopTunnel();
+      if (curScene === 6) resetLanterns();
+      if (curScene === 7) resetEnvelope();
+    }
+    document.getElementById('replayBtn').addEventListener('click', () => {
+      litSet.clear();
+      document.querySelectorAll('.tree-star-btn').forEach(b => { b.classList.remove('lit'); b.classList.add('unlit'); b.querySelector('svg').setAttribute('fill', '#94a3b8'); });
+      document.querySelectorAll('.tree-bulb').forEach(b => b.classList.remove('on'));
+      document.getElementById('s2Count').textContent = '0';
+      document.getElementById('s2Quote').textContent = 'Chạm từng ngôi sao để thắp sáng đêm Noel nhé...';
+      document.getElementById('treeFullGlow').style.opacity = '0';
+      document.getElementById('s2NextBtn').classList.add('hidden');
+      pin = ''; updatePin();
+      document.getElementById('s3GiftView').classList.remove('hidden');
+      document.getElementById('s3Keypad').classList.add('hidden');
+      document.getElementById('s3Ticket').classList.add('hidden');
+      goToScene(1);
+    });
+
+    // ==================== SCENE 1: SLEIGH + 8 REINDEER -> PARACHUTE ====================
+    const s1Canvas = document.getElementById('s1Canvas');
+    const s1Ctx = s1Canvas.getContext('2d');
+    let s1W = 800, s1H = 600, s1Time = 0, s1RAF = null;
+    let s1State = {
+      phase: 'ride', // 'ride' -> 'drop' -> 'landed'
+      x: 200, y: 120, vx: 0, vy: 0.65, wind: 0.25, windTarget: 0.25,
+      angle: 0, landed: false, diving: false, diveProg: 0, autopilot: false,
+      keys: { left: false, right: false }, dragActive: false, dragX: 0,
+      sleighX: -240, sleighY: 110, chuteOpen: 0,
+      chimneyX: 400, chimneyY: 460,
+      flakes: [], smoke: [], sparks: [], stars: [], farPines: [], midPines: [], trail: []
+    };
+
+    function resizeS1() {
+      s1W = s1Canvas.width = window.innerWidth;
+      s1H = s1Canvas.height = window.innerHeight;
+      s1State.chimneyX = s1W * 0.52;
+      s1State.chimneyY = s1H - 185;
+      s1State.sleighY = Math.max(92, s1H * 0.19);
+      s1State.stars = Array.from({ length: 95 }, () => ({ x: Math.random()*s1W, y: Math.random()*(s1H*0.58), r: Math.random()*1.9+0.4, ph: Math.random()*Math.PI*2 }));
+      s1State.farPines = Array.from({ length: 24 }, (_, i) => ({ x: (i/24)*s1W*1.15, h: 52 + (i%4)*18 }));
+      s1State.midPines = Array.from({ length: 16 }, (_, i) => ({ x: (i/16)*s1W*1.15, h: 72 + (i%3)*24 }));
+      s1State.flakes = Array.from({ length: 135 }, () => {
+        const layer = Math.random() < 0.22 ? 2 : (Math.random() < 0.58 ? 1 : 0);
+        return { x: Math.random()*s1W, y: Math.random()*s1H, layer, r: layer===2?Math.random()*2.8+2.2:(layer===1?Math.random()*1.6+1.1:Math.random()*1+0.6), sy: layer===2?2.1:(layer===1?1.25:0.65), a: layer===2?0.55:(layer===1?0.72:0.45) };
+      });
+    }
+    function resetS1() {
+      resizeS1();
+      s1State.phase = 'ride';
+      s1State.sleighX = -240;
+      s1State.sleighY = Math.max(92, s1H * 0.19);
+      s1State.x = s1State.sleighX; s1State.y = s1State.sleighY;
+      s1State.vx = 0; s1State.vy = 0.7; s1State.angle = 0; s1State.chuteOpen = 0;
+      s1State.landed = false; s1State.diving = false; s1State.diveProg = 0;
+      s1State.autopilot = false;
+      s1State.sparks = []; s1State.smoke = []; s1State.trail = [];
+      document.getElementById('s1Status').textContent = 'Đoàn xe 8 tuần lộc đang bay tới...';
+    }
+    function triggerJump() {
+      if (s1State.phase !== 'ride') return;
+      s1State.phase = 'drop';
+      s1State.x = s1State.sleighX - 6;
+      s1State.y = s1State.sleighY + 6;
+      s1State.vx = 1.4; s1State.vy = 0.5; s1State.chuteOpen = 0.12;
+      try { ensureAudio(); playTone(523.25, 0.2, 0.045); } catch (e) {}
+      document.getElementById('s1Status').textContent = 'Ông già Noel đã nhảy dù! Điều khiển hạ cánh trúng ống khói!';
+      for (let i = 0; i < 24; i++) {
+        s1State.sparks.push({ x: s1State.x, y: s1State.y - 12, vx: (Math.random()-0.5)*3.5, vy: (Math.random()-0.5)*3.5, life: 1, c: Math.random()<0.7?'#fde08d':'#fff' });
+      }
+    }
+    function triggerLanding() {
+      s1State.phase = 'landed';
+      s1State.landed = true; s1State.diving = true; s1State.diveProg = 0;
+      s1State.x = s1State.chimneyX;
+      try { ensureAudio(); playTone(587.33, 0.25, 0.05); } catch (e) {}
+      document.getElementById('s1Status').textContent = 'Hạ cánh chuẩn xác! Santa đang xuống ống khói...';
+      for (let i = 0; i < 55; i++) {
+        const ang = Math.random()*Math.PI*2, spd = Math.random()*5+1.4;
+        s1State.sparks.push({ x: s1State.chimneyX, y: s1State.chimneyY-12, vx: Math.cos(ang)*spd, vy: Math.sin(ang)*spd-1.5, life: 1, c: Math.random()<0.65?'#fde08d':'#fff' });
+      }
+      setTimeout(() => { if (curScene === 1) goToScene(2); }, 1550);
+    }
+    function drawPineLayer(list, baseY, color, snowCap = false) {
+      for (const p of list) {
+        for (let tier = 0; tier < 3; tier++) {
+          const w = p.h*(0.22 + tier*0.11), top = baseY - p.h + tier*(p.h*0.26), bot = top + p.h*0.45;
+          s1Ctx.fillStyle = color;
+          s1Ctx.beginPath(); s1Ctx.moveTo(p.x, top); s1Ctx.lineTo(p.x-w, bot); s1Ctx.lineTo(p.x+w, bot); s1Ctx.closePath(); s1Ctx.fill();
+          if (snowCap && tier === 0) {
+            s1Ctx.fillStyle = 'rgba(232,243,255,0.6)';
+            s1Ctx.beginPath(); s1Ctx.moveTo(p.x, top); s1Ctx.lineTo(p.x-w*0.45, top+p.h*0.18); s1Ctx.lineTo(p.x+w*0.45, top+p.h*0.18); s1Ctx.closePath(); s1Ctx.fill();
+          }
+        }
+      }
+    }
+    function drawReindeer(ctx, rx, ry, flap, isRudolph = false) {
+      ctx.save(); ctx.translate(rx, ry);
+      const legA = Math.sin(flap) * 6.5;
+      ctx.strokeStyle = '#4e2314'; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-9, 5); ctx.lineTo(-14 - legA, 16);
+      ctx.moveTo(-3, 5); ctx.lineTo(-1 + legA, 14);
+      ctx.moveTo(7, 5); ctx.lineTo(12 + legA, 16);
+      ctx.stroke();
+      const bodyG = ctx.createLinearGradient(0, -6, 0, 10);
+      bodyG.addColorStop(0, '#854329'); bodyG.addColorStop(1, '#522515');
+      ctx.fillStyle = bodyG;
+      ctx.beginPath(); ctx.ellipse(0, 2, 14, 7.5, -0.06, 0, Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(8, -2); ctx.quadraticCurveTo(17, -11, 21, -8); ctx.lineTo(16, 6); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(22, -9, 6.5, 4.8, -0.2, 0, Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(16, -13, 4.5, 2.2, -0.5, 0, Math.PI*2); ctx.fill();
+      ctx.strokeStyle = '#fde08d'; ctx.lineWidth = 1.7;
+      ctx.beginPath();
+      ctx.moveTo(19, -13); ctx.lineTo(16, -22); ctx.lineTo(11, -25);
+      ctx.moveTo(16, -22); ctx.lineTo(19, -27);
+      ctx.moveTo(22, -13); ctx.lineTo(25, -21); ctx.lineTo(29, -24);
+      ctx.stroke();
+      if (isRudolph) {
+        ctx.fillStyle = '#ef4444'; ctx.shadowColor = '#ef4444'; ctx.shadowBlur = 10;
+        ctx.beginPath(); ctx.arc(28.5, -9, 3, 0, Math.PI*2); ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+      ctx.restore();
+    }
+    function drawSantaFigure(ctx) {
+      ctx.fillStyle = '#c42339'; ctx.beginPath(); ctx.roundRect(-13, 1, 26, 22, 9); ctx.fill();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(-12, 20); ctx.lineTo(12, 20); ctx.stroke();
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(-13, 12, 26, 4.5);
+      ctx.fillStyle = '#fde08d'; ctx.fillRect(-4.5, 11, 9, 6.5);
+      ctx.strokeStyle = '#c42339'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-11, 6); ctx.lineTo(-15, -2); ctx.moveTo(11, 6); ctx.lineTo(15, -2); ctx.stroke();
+      ctx.fillStyle = '#fde2c4'; ctx.beginPath(); ctx.arc(0, -7, 9.5, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(-5, -1, 5.5, 0, Math.PI*2); ctx.arc(5, -1, 5.5, 0, Math.PI*2); ctx.arc(0, 2, 7, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#cf2b42'; ctx.beginPath(); ctx.moveTo(-10, -13); ctx.quadraticCurveTo(0, -32, 16, -21); ctx.lineTo(9, -12); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect(-11, -15, 22, 5.5, 3); ctx.fill();
+      ctx.beginPath(); ctx.arc(16, -20, 4, 0, Math.PI*2); ctx.fill();
+    }
+    function drawS1() {
+      cancelAnimationFrame(s1RAF); s1Time += 0.016;
+      const sky = s1Ctx.createLinearGradient(0, 0, 0, s1H);
+      sky.addColorStop(0, '#040814'); sky.addColorStop(0.45, '#0e1d42'); sky.addColorStop(0.78, '#1b3564'); sky.addColorStop(1, '#2c4870');
+      s1Ctx.fillStyle = sky; s1Ctx.fillRect(0, 0, s1W, s1H);
+
+      for (const st of s1State.stars) {
+        s1Ctx.fillStyle = `rgba(255,250,220,${0.3 + 0.7*Math.sin(s1Time*2.2 + st.ph)})`;
+        s1Ctx.beginPath(); s1Ctx.arc(st.x, st.y, st.r, 0, Math.PI*2); s1Ctx.fill();
+      }
+      const mx = s1W*0.8, my = Math.max(120, s1H*0.22);
+      const halo = s1Ctx.createRadialGradient(mx, my, 18, mx, my, 145);
+      halo.addColorStop(0, 'rgba(255,245,205,0.65)'); halo.addColorStop(1, 'rgba(255,240,180,0)');
+      s1Ctx.fillStyle = halo; s1Ctx.beginPath(); s1Ctx.arc(mx, my, 145, 0, Math.PI*2); s1Ctx.fill();
+      s1Ctx.fillStyle = '#fff5cf'; s1Ctx.beginPath(); s1Ctx.arc(mx, my, 36, 0, Math.PI*2); s1Ctx.fill();
+
+      s1Ctx.fillStyle = '#10213e';
+      s1Ctx.beginPath(); s1Ctx.moveTo(0, s1H); s1Ctx.lineTo(0, s1H-190); s1Ctx.lineTo(s1W*0.24, s1H-265); s1Ctx.lineTo(s1W*0.5, s1H-175); s1Ctx.lineTo(s1W*0.78, s1H-275); s1Ctx.lineTo(s1W, s1H-200); s1Ctx.lineTo(s1W, s1H); s1Ctx.closePath(); s1Ctx.fill();
+      drawPineLayer(s1State.farPines, s1H-92, '#0c233c', false);
+      drawPineLayer(s1State.midPines, s1H-72, '#081a2e', true);
+      s1Ctx.fillStyle = '#dce8f5'; s1Ctx.fillRect(0, s1H-76, s1W, 76);
+
+      const cx = s1State.chimneyX, cy = s1State.chimneyY, hx = cx - 98, hy = cy + 40;
+      if (Math.random() < 0.1) s1State.smoke.push({ x: cx, y: cy-8, r: 6, vy: -0.95, a: 0.45 });
+      for (let i = s1State.smoke.length - 1; i >= 0; i--) {
+        const sm = s1State.smoke[i]; sm.x += s1State.wind*1.5; sm.y += sm.vy; sm.r += 0.3; sm.a -= 0.004;
+        if (sm.a <= 0) { s1State.smoke.splice(i, 1); continue; }
+        s1Ctx.fillStyle = `rgba(235,242,250,${sm.a})`; s1Ctx.beginPath(); s1Ctx.arc(sm.x, sm.y, sm.r, 0, Math.PI*2); s1Ctx.fill();
+      }
+      s1Ctx.fillStyle = '#3b1c24'; s1Ctx.fillRect(hx, hy+20, 196, 98);
+      s1Ctx.fillStyle = '#6b1d29'; s1Ctx.fillRect(cx-24, cy, 48, 64);
+      s1Ctx.fillStyle = '#f8fafc'; s1Ctx.beginPath(); s1Ctx.roundRect(cx-29, cy-6, 58, 12, 6); s1Ctx.fill();
+      s1Ctx.fillStyle = '#fde08d'; s1Ctx.shadowColor = '#f6c967'; s1Ctx.shadowBlur = 18;
+      s1Ctx.fillRect(hx+22, hy+44, 40, 40); s1Ctx.fillRect(hx+134, hy+44, 40, 40); s1Ctx.shadowBlur = 0;
+      s1Ctx.fillStyle = '#5e1722';
+      s1Ctx.beginPath(); s1Ctx.moveTo(hx-20, hy+28); s1Ctx.lineTo(cx, hy-20); s1Ctx.lineTo(hx+216, hy+28); s1Ctx.closePath(); s1Ctx.fill();
+      s1Ctx.strokeStyle = '#f1f5f9'; s1Ctx.lineWidth = 10; s1Ctx.lineCap = 'round';
+      s1Ctx.beginPath(); s1Ctx.moveTo(hx-16, hy+24); s1Ctx.lineTo(cx, hy-20); s1Ctx.lineTo(hx+212, hy+24); s1Ctx.stroke();
+
+      if (Math.random() < 0.015) s1State.windTarget = (Math.random() - 0.5)*1.4;
+      s1State.wind += (s1State.windTarget - s1State.wind)*0.02;
+      document.getElementById('windReadout').textContent = (Math.abs(s1State.wind) < 0.25 ? 'Êm' : 'Nhẹ') + ' ' + (s1State.wind >= 0 ? '→' : '←');
+
+      // Sleigh + 8 reindeer
+      s1State.sleighX += s1State.phase === 'ride' ? 2.5 : 3.4;
+      const sx = s1State.sleighX, sy = s1State.sleighY + Math.sin(s1Time*2.2)*8;
+      if (s1State.phase === 'ride' && sx >= Math.max(120, cx - 125)) triggerJump();
+
+      if (Math.random() < 0.55) {
+        s1State.trail.push({ x: sx - 28, y: sy + 12 + (Math.random()-0.5)*8, r: 1.5 + Math.random()*2.2, life: 1 });
+      }
+      for (let i = s1State.trail.length - 1; i >= 0; i--) {
+        const tr = s1State.trail[i]; tr.x -= 0.8; tr.y += 0.25; tr.life -= 0.025;
+        if (tr.life <= 0) { s1State.trail.splice(i, 1); continue; }
+        s1Ctx.globalAlpha = tr.life*0.85; s1Ctx.fillStyle = '#fde08d';
+        s1Ctx.beginPath(); s1Ctx.arc(tr.x, tr.y, tr.r, 0, Math.PI*2); s1Ctx.fill();
+      }
+      s1Ctx.globalAlpha = 1;
+
+      if (sx < s1W + 460) {
+        s1Ctx.save(); s1Ctx.translate(sx, sy);
+        s1Ctx.strokeStyle = 'rgba(253,224,141,0.72)'; s1Ctx.lineWidth = 1.4;
+        s1Ctx.beginPath();
+        s1Ctx.moveTo(22, 6); s1Ctx.lineTo(318, -6);
+        s1Ctx.moveTo(22, 10); s1Ctx.lineTo(318, 12);
+        s1Ctx.stroke();
+
+        const reindeerTeam = [
+          { x: 64,  y: -4,  ph: 0.0, rudolph: false },
+          { x: 74,  y: 14,  ph: 0.7, rudolph: false },
+          { x: 138, y: -6,  ph: 1.4, rudolph: false },
+          { x: 148, y: 12,  ph: 2.1, rudolph: false },
+          { x: 212, y: -8,  ph: 2.8, rudolph: false },
+          { x: 222, y: 10,  ph: 3.5, rudolph: false },
+          { x: 284, y: -10, ph: 4.2, rudolph: false },
+          { x: 318, y: 4,   ph: 4.9, rudolph: true  }
+        ];
+        for (const r of reindeerTeam) {
+          drawReindeer(s1Ctx, r.x, r.y, s1Time*9.5 + r.ph, r.rudolph);
+        }
+
+        s1Ctx.strokeStyle = '#fde08d'; s1Ctx.lineWidth = 2.6;
+        s1Ctx.beginPath(); s1Ctx.moveTo(-34, 19); s1Ctx.lineTo(22, 19); s1Ctx.quadraticCurveTo(32, 19, 36, 9); s1Ctx.stroke();
+        s1Ctx.fillStyle = '#a61c30';
+        s1Ctx.beginPath(); s1Ctx.moveTo(-30, 1); s1Ctx.quadraticCurveTo(-28, 17, -10, 17); s1Ctx.lineTo(22, 17); s1Ctx.lineTo(26, 2); s1Ctx.closePath(); s1Ctx.fill();
+        s1Ctx.strokeStyle = '#f6c967'; s1Ctx.lineWidth = 1.6; s1Ctx.stroke();
+        s1Ctx.fillStyle = '#fde08d'; s1Ctx.beginPath(); s1Ctx.roundRect(-24, -10, 16, 13, 4); s1Ctx.fill();
+        s1Ctx.fillStyle = '#cf2b42'; s1Ctx.fillRect(-17, -10, 3, 13);
+
+        if (s1State.phase === 'ride') {
+          s1Ctx.save(); s1Ctx.translate(1, -12); s1Ctx.scale(0.9, 0.9);
+          drawSantaFigure(s1Ctx);
+          s1Ctx.restore();
+        }
+        s1Ctx.restore();
+      }
+
+      // Parachute jump & landing
+      if (s1State.phase === 'drop' || s1State.phase === 'landed') {
+        if (!s1State.landed) {
+          s1State.chuteOpen = Math.min(1, s1State.chuteOpen + 0.045);
+          let ax = s1State.wind*0.18;
+          if (s1State.keys.left) ax -= 0.42; if (s1State.keys.right) ax += 0.42;
+          if (s1State.dragActive) ax += (s1State.dragX - s1State.x)*0.008;
+          if (s1State.autopilot) { ax = (cx - s1State.x)*0.025 - s1State.vx*0.12; s1State.vy = 2.6; } else { s1State.vy = 0.85; }
+          s1State.vx = (s1State.vx + ax)*0.92;
+          s1State.x = Math.max(48, Math.min(s1W-48, s1State.x + s1State.vx));
+          s1State.y += s1State.vy;
+          s1State.angle = s1State.vx*0.045 + Math.sin(s1Time*2.5)*0.06;
+          if (s1State.y >= cy - 18) {
+            if (Math.abs(s1State.x - cx) <= 48) triggerLanding();
+            else { s1State.y = Math.max(92, s1H*0.19); s1State.vx = 0; showToast('Gần trúng rồi! Thử lại nhé ♥'); }
+          }
+        } else if (s1State.diving) {
+          s1State.diveProg = Math.min(1, s1State.diveProg + 0.032);
+        }
+
+        s1Ctx.save();
+        const scale = s1State.diving ? Math.max(0.1, 1 - s1State.diveProg) : 1;
+        const drawY = s1State.diving ? cy - 22 + s1State.diveProg*46 : s1State.y;
+        s1Ctx.translate(s1State.x, drawY); s1Ctx.rotate(s1State.angle); s1Ctx.scale(scale, scale);
+
+        const cScale = s1State.chuteOpen;
+        s1Ctx.save(); s1Ctx.scale(cScale, cScale);
+        s1Ctx.strokeStyle = 'rgba(253,224,141,0.92)'; s1Ctx.lineWidth = 1.4;
+        [-40, -18, 0, 18, 40].forEach(lx => {
+          s1Ctx.beginPath(); s1Ctx.moveTo(lx, -42); s1Ctx.quadraticCurveTo(lx*0.45, -18, lx*0.14, 1); s1Ctx.stroke();
+        });
+        const panels = ['#cf2b42', '#fcf5e6', '#cf2b42', '#fcf5e6', '#cf2b42'];
+        for (let i = 0; i < 5; i++) {
+          const a0 = Math.PI + (i*Math.PI)/5, a1 = Math.PI + ((i+1)*Math.PI)/5;
+          s1Ctx.fillStyle = panels[i]; s1Ctx.beginPath(); s1Ctx.moveTo(0, -40); s1Ctx.arc(0, -40, 46, a0, a1); s1Ctx.closePath(); s1Ctx.fill();
+          s1Ctx.strokeStyle = '#f6c967'; s1Ctx.lineWidth = 1.2; s1Ctx.stroke();
+        }
+        s1Ctx.restore();
+
+        drawSantaFigure(s1Ctx);
+        s1Ctx.restore();
+      }
+
+      for (const f of s1State.flakes) {
+        f.x += s1State.wind*(f.layer+1)*0.9; f.y += f.sy;
+        if (f.y > s1H+5) { f.y = -5; f.x = Math.random()*s1W; }
+        s1Ctx.fillStyle = `rgba(255,250,245,${f.a})`; s1Ctx.beginPath(); s1Ctx.arc(f.x, f.y, f.r, 0, Math.PI*2); s1Ctx.fill();
+      }
+      for (let i = s1State.sparks.length - 1; i >= 0; i--) {
+        const sp = s1State.sparks[i]; sp.x += sp.vx; sp.y += sp.vy; sp.vy += 0.1; sp.life -= 0.022;
+        if (sp.life <= 0) { s1State.sparks.splice(i, 1); continue; }
+        s1Ctx.globalAlpha = sp.life; s1Ctx.fillStyle = sp.c; s1Ctx.beginPath(); s1Ctx.arc(sp.x, sp.y, 3.2, 0, Math.PI*2); s1Ctx.fill();
+      }
+      s1Ctx.globalAlpha = 1;
+      if (curScene === 1) s1RAF = requestAnimationFrame(drawS1);
+    }
+
+    const bindHold = (id, key) => {
+      const el = document.getElementById(id);
+      el.addEventListener('pointerdown', (e) => { e.preventDefault(); if (s1State.phase === 'ride') triggerJump(); s1State.keys[key] = true; s1State.autopilot = false; });
+      const off = () => { s1State.keys[key] = false; };
+      el.addEventListener('pointerup', off); el.addEventListener('pointerleave', off); el.addEventListener('pointercancel', off);
+    };
+    bindHold('s1Left', 'left'); bindHold('s1Right', 'right');
+    document.getElementById('s1Auto').addEventListener('click', () => {
+      if (s1State.phase === 'ride') triggerJump();
+      s1State.autopilot = true;
+    });
+    s1Canvas.addEventListener('pointerdown', (e) => { if (s1State.phase === 'ride') triggerJump(); s1State.dragActive = true; s1State.dragX = e.clientX; s1State.autopilot = false; });
+    s1Canvas.addEventListener('pointermove', (e) => { if (s1State.dragActive) s1State.dragX = e.clientX; });
+    window.addEventListener('pointerup', () => { s1State.dragActive = false; });
+
+    // ==================== SCENE 2: 5 STARS ====================
+    const starLines = [
+      '1. “Chúc Quỳnh Anh một mùa Giáng sinh thật ấm áp và an lành.”',
+      '2. “Cảm ơn em đã luôn bên cạnh, lắng nghe và đồng hành cùng anh.”',
+      '3. “Mong em luôn rạng rỡ, vui vẻ và bình yên trong từng khoảnh khắc.”',
+      '4. “Mọi điều dịu dàng nhất anh đều muốn dành trọn cho em.”',
+      '5. “Mở quà bí mật ngay bên dưới nhé, anh có bất ngờ cho em ♥”'
+    ];
+    const litSet = new Set();
+    document.querySelectorAll('.tree-star-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const i = Number(btn.dataset.idx);
+        if (!litSet.has(i)) {
+          litSet.add(i); btn.classList.remove('unlit'); btn.classList.add('lit'); btn.querySelector('svg').setAttribute('fill', '#fde047');
+          try { ensureAudio(); playTone(440 + litSet.size*70, 0.35, 0.05); } catch (e) {}
+          document.getElementById('s2Count').textContent = litSet.size;
+          document.querySelectorAll('.tree-bulb').forEach(b => { if (Number(b.dataset.b) <= litSet.size) b.classList.add('on'); });
+          document.getElementById('treeFullGlow').style.opacity = String(litSet.size * 0.2);
+          document.getElementById('s2Quote').textContent = starLines[litSet.size - 1];
+        }
+        if (litSet.size === 5) { document.getElementById('treeFullGlow').style.opacity = '1'; document.getElementById('s2NextBtn').classList.remove('hidden'); showToast('✨ Cây thông đã sáng rực rồi!'); }
+      });
+    });
+
+    // ==================== SCENE 3: PASSCODE 14/04 ====================
+    let pin = '';
+    function updatePin() { const p = pin.padEnd(4, '_'); document.getElementById('pinDisplay').textContent = `${p[0]} ${p[1]} / ${p[2]} ${p[3]}`; }
+    document.getElementById('openGiftBtn').addEventListener('click', () => { document.getElementById('s3GiftView').classList.add('hidden'); document.getElementById('s3Keypad').classList.remove('hidden'); });
+    function verifyPin() {
+      if (pin === '1404') {
+        try { ensureAudio(); playTone(659, 0.25, 0.05); } catch (e) {}
+        document.getElementById('s3Keypad').classList.add('hidden'); document.getElementById('s3Ticket').classList.remove('hidden');
+        spawnFireworks(); showToast('Mở khóa thành công! ♥');
+      } else {
+        const box = document.getElementById('s3Keypad'); box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
+        document.getElementById('pinError').textContent = 'Thử lại nhé (gợi ý: 14/04)'; pin = ''; updatePin();
+      }
+    }
+    document.querySelectorAll('.pin-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        const k = b.dataset.k;
+        if (k === 'clear') { pin = ''; document.getElementById('pinError').textContent = ''; updatePin(); }
+        else if (k === 'ok') verifyPin();
+        else if (pin.length < 4) { pin += k; updatePin(); if (pin.length === 4) setTimeout(verifyPin, 200); }
+      });
+    });
+
+    // ==================== SCENE 4: 6-UNIT DECORATED CHRISTMAS TRAIN ====================
+    const trCanvas = document.getElementById('trainCanvas');
+    const trCtx = trCanvas.getContext('2d');
+    let trRAF = null, trSpeed = 1, trBoostTimer = null;
+    let trPinesFar = [], trPinesNear = [], trSnow = [], trPuffs = [], trOffset = 0, trTime = 0;
+
+    function drawWreath(ctx, x, y, r = 8) {
+      ctx.save(); ctx.translate(x, y);
+      ctx.strokeStyle = '#15803d'; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI*2); ctx.stroke();
+      ctx.fillStyle = '#cf2b42'; ctx.beginPath(); ctx.arc(0, -r, 3.2, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(r*0.7, r*0.4, 1.8, 0, Math.PI*2); ctx.arc(-r*0.7, r*0.4, 1.8, 0, Math.PI*2); ctx.fill();
+      ctx.restore();
+    }
+
+    function startTrain() {
+      const w = trCanvas.width = window.innerWidth, h = trCanvas.height = window.innerHeight;
+      trSpeed = 1;
+      trPinesFar = Array.from({ length: 22 }, (_, i) => ({ x: i*95, h: 65 + (i%4)*20 }));
+      trPinesNear = Array.from({ length: 14 }, (_, i) => ({ x: i*145, h: 95 + (i%3)*32 }));
+      trSnow = Array.from({ length: 135 }, () => ({ x: Math.random()*w, y: Math.random()*h, vx: -(4.5 + Math.random()*5.5), vy: 1.2 + Math.random()*2.2, r: 1 + Math.random()*2.4 }));
+      trPuffs = [];
+      cancelAnimationFrame(trRAF);
+
+      const drawTr = () => {
+        const W = trCanvas.width, H = trCanvas.height;
+        trTime += 0.025; trOffset += 4.2*trSpeed;
+
+        const sky = trCtx.createLinearGradient(0, 0, 0, H);
+        sky.addColorStop(0, '#040917'); sky.addColorStop(0.55, '#10234a'); sky.addColorStop(0.84, '#1b355e'); sky.addColorStop(1, '#0b1322');
+        trCtx.fillStyle = sky; trCtx.fillRect(0, 0, W, H);
+
+        const moonX = W*0.82, moonY = H*0.22;
+        const mHalo = trCtx.createRadialGradient(moonX, moonY, 12, moonX, moonY, 120);
+        mHalo.addColorStop(0, 'rgba(255,244,198,0.55)'); mHalo.addColorStop(1, 'rgba(255,244,198,0)');
+        trCtx.fillStyle = mHalo; trCtx.beginPath(); trCtx.arc(moonX, moonY, 120, 0, Math.PI*2); trCtx.fill();
+        trCtx.fillStyle = '#fff6d1'; trCtx.beginPath(); trCtx.arc(moonX, moonY, 30, 0, Math.PI*2); trCtx.fill();
+
+        const baseY = H*0.72;
+        trCtx.fillStyle = '#091930';
+        for (const p of trPinesFar) { const px = ((p.x - trOffset*0.35)%(W+220)+(W+220))%(W+220)-110; trCtx.beginPath(); trCtx.moveTo(px, baseY-p.h); trCtx.lineTo(px-p.h*0.42, baseY); trCtx.lineTo(px+p.h*0.42, baseY); trCtx.closePath(); trCtx.fill(); }
+        trCtx.fillStyle = '#061121';
+        for (const p of trPinesNear) { const px = ((p.x - trOffset*0.75)%(W+260)+(W+260))%(W+260)-130; trCtx.beginPath(); trCtx.moveTo(px, baseY+14-p.h); trCtx.lineTo(px-p.h*0.45, baseY+14); trCtx.lineTo(px+p.h*0.45, baseY+14); trCtx.closePath(); trCtx.fill(); }
+
+        trCtx.fillStyle = '#cfdceb'; trCtx.fillRect(0, baseY+6, W, H-baseY);
+        const railY = H*0.785;
+        trCtx.fillStyle = '#334155'; trCtx.fillRect(0, railY-4, W, 14);
+        trCtx.fillStyle = '#94a3b8'; trCtx.fillRect(0, railY-5, W, 3); trCtx.fillRect(0, railY+7, W, 3);
+        trCtx.fillStyle = '#1e293b';
+        for (let sx = -(trOffset%26); sx < W+26; sx += 26) trCtx.fillRect(sx, railY-6, 8, 17);
+
+        const carW = 152, gap = 14, cars = 5;
+        const trainSpan = cars*(carW+gap) + 178;
+        const trainX = ((trTime*162*trSpeed)%(W + trainSpan + 220)) - trainSpan;
+        const ty = railY - 64;
+
+        if (Math.random() < 0.48*trSpeed) {
+          trPuffs.push({ x: trainX + trainSpan - 58, y: ty - 16, r: 9 + Math.random()*6, vx: -2.0 - trSpeed*1.4, vy: -1.1 - Math.random()*0.7, a: 0.56 });
+        }
+        for (let i = trPuffs.length - 1; i >= 0; i--) {
+          const pf = trPuffs[i]; pf.x += pf.vx; pf.y += pf.vy; pf.r += 0.46; pf.a -= 0.008;
+          if (pf.a <= 0) { trPuffs.splice(i, 1); continue; }
+          trCtx.fillStyle = `rgba(241,245,249,${pf.a})`; trCtx.beginPath(); trCtx.arc(pf.x, pf.y, pf.r, 0, Math.PI*2); trCtx.fill();
+        }
+
+        const beam = trCtx.createLinearGradient(trainX+trainSpan, ty+34, trainX+trainSpan+230, ty+46);
+        beam.addColorStop(0, 'rgba(253,224,71,0.58)'); beam.addColorStop(1, 'rgba(253,224,71,0)');
+        trCtx.fillStyle = beam;
+        trCtx.beginPath(); trCtx.moveTo(trainX+trainSpan, ty+28); trCtx.lineTo(trainX+trainSpan+230, ty-20); trCtx.lineTo(trainX+trainSpan+230, ty+78); trCtx.closePath(); trCtx.fill();
+
+        const labels = ['NOEL', '14·04', 'A ♥ M', 'QUÀ', 'HẠNH PHÚC'];
+        for (let c = 0; c < cars; c++) {
+          const cx = trainX + c*(carW+gap);
+          if (c > 0) { trCtx.fillStyle = '#475569'; trCtx.fillRect(cx - gap, ty + 34, gap, 8); }
+          trCtx.fillStyle = c === 3 ? '#14532d' : '#851828';
+          trCtx.beginPath(); trCtx.roundRect(cx, ty+6, carW, 50, 8); trCtx.fill();
+          trCtx.strokeStyle = '#f6c967'; trCtx.lineWidth = 1.8; trCtx.strokeRect(cx+2, ty+9, carW-4, 44);
+          trCtx.fillStyle = '#f1f5f9'; trCtx.beginPath(); trCtx.roundRect(cx-3, ty-1, carW+6, 9, 5); trCtx.fill();
+          for (let b = 0; b < 6; b++) {
+            const bx = cx + 14 + b*24;
+            const gl = 0.45 + 0.55*Math.sin(trTime*5 + c + b);
+            trCtx.fillStyle = b%2===0 ? `rgba(253,224,71,${gl})` : `rgba(253,164,175,${gl})`;
+            trCtx.beginPath(); trCtx.arc(bx, ty+8, 3.2, 0, Math.PI*2); trCtx.fill();
+          }
+          if (c === 3) {
+            trCtx.fillStyle = '#fde08d'; trCtx.fillRect(cx+20, ty+20, 26, 24);
+            trCtx.fillStyle = '#cf2b42'; trCtx.fillRect(cx+58, ty+16, 32, 28);
+            trCtx.fillStyle = '#38bdf8'; trCtx.fillRect(cx+104, ty+22, 28, 22);
+          } else {
+            for (let w = 0; w < 3; w++) {
+              const wx = cx + 14 + w*44;
+              trCtx.fillStyle = '#fde08d'; trCtx.shadowColor = '#f59e0b'; trCtx.shadowBlur = 9;
+              trCtx.beginPath(); trCtx.roundRect(wx, ty+18, 28, 19, 4); trCtx.fill(); trCtx.shadowBlur = 0;
+            }
+          }
+          drawWreath(trCtx, cx + carW/2, ty + 47, 6.5);
+          trCtx.fillStyle = '#fde08d'; trCtx.font = 'bold 8.5px "Be Vietnam Pro", sans-serif'; trCtx.textAlign = 'center';
+          trCtx.fillText(labels[c], cx + carW/2, ty+54);
+          [cx+30, cx+carW-30].forEach(wx => {
+            trCtx.fillStyle = '#0f172a'; trCtx.beginPath(); trCtx.arc(wx, ty+60, 9.5, 0, Math.PI*2); trCtx.fill();
+            trCtx.strokeStyle = '#cbd5e1'; trCtx.lineWidth = 1.8; trCtx.stroke();
+          });
+        }
+
+        const ex = trainX + cars*(carW+gap);
+        trCtx.fillStyle = '#475569'; trCtx.fillRect(ex - gap, ty + 34, gap, 8);
+        trCtx.fillStyle = '#5c121e'; trCtx.beginPath(); trCtx.roundRect(ex, ty+2, 174, 54, 10); trCtx.fill();
+        trCtx.fillStyle = '#f1f5f9'; trCtx.beginPath(); trCtx.roundRect(ex-2, ty-2, 178, 8, 4); trCtx.fill();
+        trCtx.fillStyle = '#1e293b'; trCtx.fillRect(ex+122, ty-20, 22, 24);
+        trCtx.fillStyle = '#f6c967'; trCtx.fillRect(ex+120, ty-22, 26, 5);
+        drawWreath(trCtx, ex + 168, ty + 20, 7);
+        trCtx.fillStyle = '#fde08d'; trCtx.beginPath(); trCtx.roundRect(ex+22, ty+15, 34, 21, 5); trCtx.fill();
+        trCtx.fillStyle = '#fef08a'; trCtx.shadowColor = '#fde047'; trCtx.shadowBlur = 16;
+        trCtx.beginPath(); trCtx.arc(ex+176, ty+36, 8, 0, Math.PI*2); trCtx.fill(); trCtx.shadowBlur = 0;
+        [ex+34, ex+84, ex+138].forEach(wx => {
+          const r = wx===ex+138 ? 12.5 : 9.5;
+          trCtx.fillStyle = '#0f172a'; trCtx.beginPath(); trCtx.arc(wx, ty+59, r, 0, Math.PI*2); trCtx.fill();
+          trCtx.strokeStyle = '#f6c967'; trCtx.lineWidth = 2; trCtx.stroke();
+          const ang = trTime*7*trSpeed;
+          trCtx.beginPath(); trCtx.moveTo(wx, ty+59); trCtx.lineTo(wx+Math.cos(ang)*(r-2), ty+59+Math.sin(ang)*(r-2)); trCtx.stroke();
+        });
+
+        trCtx.fillStyle = 'rgba(255,250,245,0.82)';
+        for (const s of trSnow) {
+          s.x += s.vx*trSpeed; s.y += s.vy;
+          if (s.x < -12) { s.x = W+12; s.y = Math.random()*H; }
+          if (s.y > H+12) s.y = -12;
+          trCtx.beginPath(); trCtx.arc(s.x, s.y, s.r, 0, Math.PI*2); trCtx.fill();
+        }
+        if (curScene === 4) trRAF = requestAnimationFrame(drawTr);
+      };
+      drawTr();
+    }
+    function stopTrain() { cancelAnimationFrame(trRAF); clearTimeout(trBoostTimer); }
+    document.getElementById('trainBoostBtn').addEventListener('click', () => {
+      trSpeed = 2.4; showToast('⚡ Đoàn tàu đang tăng tốc xuyên tuyết!');
+      clearTimeout(trBoostTimer); trBoostTimer = setTimeout(() => { trSpeed = 1; }, 3200);
+    });
+    document.getElementById('trainWhistleBtn').addEventListener('click', () => {
+      try { ensureAudio(); playTone(392, 0.22, 0.05, 'sawtooth'); setTimeout(() => playTone(493.88, 0.35, 0.05, 'sawtooth'), 180); } catch (e) {}
+      showToast('🔔 Tuýt tuýt! Chuyến tàu 14/04 đang tới!');
+    });
+
+    // ==================== SCENE 5: 3D MEMORY TUNNEL (8 PHOTOS) ====================
+    const userPhotos = ['1.jpg', '2.jpg', '3.jpg', '4.jpg', '5.jpg', '6.jpg', '7.jpg', '8.jpg'];
+    const defaultCaptions = [
+      { emoji: '🎁', title: 'Kỷ niệm nhỏ xinh', caption: 'Những món quà nhỏ tự tay dành cho nhau...' },
+      { emoji: '☕', title: 'Góc quán quen', caption: 'Chỉ cần bên em, đâu cũng thành kỷ niệm.' },
+      { emoji: '🌃', title: 'Đêm lượn phố', caption: 'Gió lạnh nhưng lòng luôn thật ấm.' },
+      { emoji: '✨', title: 'Khoảnh khắc đẹp nhất', caption: 'Mọi ngày đặc biệt đều muốn có em.' },
+      { emoji: '🪞', title: 'Bình yên nhất', caption: 'Cười rạng rỡ khi bên cạnh nhau.' },
+      { emoji: '🥰', title: 'Thương em nhiều', caption: 'Đáng yêu nhất chính là Quỳnh Anh.' },
+      { emoji: '📸', title: 'Nụ cười của em', caption: 'Nhìn em cười là mọi mệt mỏi đều tan biến.' },
+      { emoji: '💖', title: 'Mãi bên nhau', caption: 'Hành trình này còn dài, đi cùng anh nhé.' }
+    ];
+    const tCanvas = document.getElementById('tunnelCanvas'), tCtx = tCanvas.getContext('2d');
+    let tRAF = null, tTimer = null, tStars = [], tunnelPaused = false;
+    function openLightbox(item) {
+      document.getElementById('lbMedia').innerHTML = item.src ? `<img src="${item.src}" class="w-full h-full object-cover" alt="${item.title}">` : `<div class="flex flex-col items-center justify-center text-white p-6"><span class="text-6xl mb-3">${item.emoji}</span></div>`;
+      document.getElementById('lbTitle').textContent = item.title; document.getElementById('lbCaption').textContent = item.caption;
+      document.getElementById('polaroidLightbox').classList.remove('hidden');
+    }
+    function closeLightbox() { document.getElementById('polaroidLightbox').classList.add('hidden'); }
+    function toggleTunnelPause() {
+      tunnelPaused = !tunnelPaused;
+      document.getElementById('tunnelPauseBtn').textContent = tunnelPaused ? '▶ Tiếp tục' : '⏸ Dừng';
+      document.querySelectorAll('.warp-card').forEach(c => { c.style.animationPlayState = tunnelPaused ? 'paused' : 'running'; });
+    }
+    function startTunnel() {
+      tunnelPaused = false; tCanvas.width = window.innerWidth; tCanvas.height = window.innerHeight;
+      tStars = Array.from({ length: 160 }, () => ({ x: (Math.random()-0.5)*1800, y: (Math.random()-0.5)*1100, z: Math.random()*1200+30, c: ['#fde08d','#f6c967','#fda4af','#fff'][Math.floor(Math.random()*4)] }));
+      cancelAnimationFrame(tRAF);
+      const drawT = () => {
+        const w = tCanvas.width, h = tCanvas.height;
+        tCtx.fillStyle = 'rgba(7,11,26,0.28)'; tCtx.fillRect(0, 0, w, h);
+        for (const s of tStars) {
+          const oz = s.z; s.z -= tunnelPaused ? 1 : 6;
+          if (s.z <= 2) { s.z = 1200; s.x = (Math.random()-0.5)*1800; s.y = (Math.random()-0.5)*1100; }
+          tCtx.strokeStyle = s.c; tCtx.lineWidth = Math.max(0.8, (1-s.z/1200)*3);
+          tCtx.beginPath(); tCtx.moveTo(w/2+(s.x/oz)*340, h/2+(s.y/oz)*340); tCtx.lineTo(w/2+(s.x/s.z)*340, h/2+(s.y/s.z)*340); tCtx.stroke();
+        }
+        tRAF = requestAnimationFrame(drawT);
+      };
+      drawT();
+      const layer = document.getElementById('polaroidLayer'); layer.innerHTML = ''; clearInterval(tTimer);
+      let idx = 0;
+      const items = [...defaultCaptions.map((d, i) => ({ ...d, src: userPhotos[i] || null })), { type: 'ticket', emoji: '🎫', title: 'Vé Ký Ức · 14/04', caption: 'A & M — Khởi đầu của chúng mình' }];
+      const spawn = () => {
+        if (curScene !== 5 || tunnelPaused) return;
+        const m = items[idx++ % items.length];
+        const card = document.createElement('div');
+        card.className = 'warp-card w-[90vw] max-w-[540px] md:max-w-[620px] bg-[#fcf5e6] text-[#3a1f16] rounded-2xl p-4 pb-5 border-2 border-[#c98f29] shadow-2xl text-center';
+        card.style.setProperty('--rs', (Math.random()*8-4).toFixed(1)+'deg'); card.style.setProperty('--rm', (Math.random()*3-1.5).toFixed(1)+'deg'); card.style.setProperty('--re', (Math.random()*6-3).toFixed(1)+'deg');
+        card.innerHTML = m.type === 'ticket'
+          ? `<div class="golden-ticket h-[360px] md:h-[440px] rounded-xl flex flex-col items-center justify-center mb-3"><p class="text-[12px] font-bold text-[#9b1c2e]">VÉ KÝ ỨC</p><p class="font-script text-5xl text-[#9b1c2e] my-2">A &amp; M</p><p class="font-serif-display text-4xl font-bold">14 / 04</p></div><p class="font-serif-display font-bold text-sm text-[#9b1c2e]">${m.title}</p>`
+          : `<div class="w-full h-[360px] md:h-[440px] rounded-xl overflow-hidden bg-gradient-to-br from-[#0f1b3d] to-[#9b1c2e] mb-3 flex items-center justify-center">${m.src ? `<img src="${m.src}" class="w-full h-full object-cover ken-burns">` : `<span class="text-5xl">${m.emoji}</span>`}</div><p class="font-serif-display font-bold text-sm text-[#9b1c2e]">${m.title}</p><p class="font-serif-display italic text-[11px] text-[#5c3621] mt-0.5">${m.caption}</p>`;
+        card.addEventListener('click', () => openLightbox(m));
+        layer.appendChild(card); setTimeout(() => card.remove(), 5600);
+      };
+      spawn(); tTimer = setInterval(spawn, 2800);
+    }
+    function stopTunnel() { cancelAnimationFrame(tRAF); clearInterval(tTimer); }
+
+    // ==================== SCENE 6: LARGE STORYTELLING SKY LANTERNS ====================
+    const lanternItems = [
+      { label: '14/04 · Khởi đầu', mark: '14.04', story: '“Ngày 14/04 — khoảnh khắc anh quyết định sẽ thương em thật nhiều.”' },
+      { label: 'Góc quán quen', mark: '☕', story: '“Những ly nước ấm và câu chuyện dài chẳng bao giờ biết chán.”' },
+      { label: 'Đêm dạo phố', mark: '🌃', story: '“Gió lạnh ngoài kia nhưng ngồi sau xe em luôn là nơi bình yên nhất.”' },
+      { label: 'Cái ôm sau giận', mark: '🤗', story: '“Có những lúc cái tôi cao, nhưng rồi cả hai vẫn chọn nắm tay lại.”' },
+      { label: 'Mùa Noel tới', mark: '🎄', story: '“Ước gì năm nào cũng có Quỳnh Anh cạnh bên đón Giáng sinh.”' }
+    ];
+    let lanternCount = 0;
+    const releasedIdx = new Set();
+
+    function createLanternEl(x, label, mark, story, isPair = false, delayMs = 0) {
+      setTimeout(() => {
+        const el = document.createElement('div');
+        el.className = 'sky-lantern' + (isPair ? ' pair' : '');
+        el.style.left = Math.max(66, Math.min(window.innerWidth - 66, x)) + 'px';
+        el.innerHTML = `<div class="lantern-cap-top"></div><div class="lantern-body"><span class="font-serif-display font-bold text-base">${mark}</span><span class="lantern-flame"></span></div><div class="lantern-tassel"></div><div class="lantern-label">${label}</div>`;
+        el.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          document.getElementById('lanternStoryText').textContent = story;
+          spawnTapBurst(ev.clientX, ev.clientY, 12);
+        });
+        document.getElementById('lanternLayer').appendChild(el);
+        setTimeout(() => el.remove(), 11700);
+      }, delayMs);
+    }
+
+    function launchLanternAt(idx, x = window.innerWidth*(0.2 + idx*0.15)) {
+      if (releasedIdx.has(idx)) { document.getElementById('lanternStoryText').textContent = lanternItems[idx].story; return; }
+      releasedIdx.add(idx);
+      lanternCount = releasedIdx.size;
+      document.getElementById('lanternCount').textContent = lanternCount;
+      document.querySelectorAll('.lantern-chip')[idx].classList.add('done');
+      const item = lanternItems[idx];
+      document.getElementById('lanternStoryText').textContent = item.story;
+      createLanternEl(x, item.label, item.mark, item.story, false);
+      if (lanternCount === 5) {
+        spawnFireworks();
+        document.getElementById('lanternPairBtn').classList.remove('hidden');
+        document.getElementById('lanternNextBtn').classList.remove('hidden');
+        showToast('🏮 5 chiếc đèn lớn đã mang câu chuyện của hai đứa bay lên trời!');
+      }
+    }
+    function launchPairLantern() {
+      const cx = window.innerWidth*0.5;
+      createLanternEl(cx - 56, 'Quỳnh Anh ♥', 'Q.A', '“Chúc em đêm Noel thật rạng rỡ.”', true, 0);
+      createLanternEl(cx + 56, 'Tiến Minh ♥', 'T.M', '“Anh luôn ở đây, nắm tay em đi tiếp.”', true, 160);
+      spawnTapBurst(cx, window.innerHeight*0.45, 24);
+      showToast('✨ Đèn đôi A ♥ M đã cùng bay lên!');
+    }
+    function resetLanterns() {
+      lanternCount = 0; releasedIdx.clear();
+      document.getElementById('lanternCount').textContent = '0';
+      document.getElementById('lanternLayer').innerHTML = '';
+      document.getElementById('lanternStoryText').textContent = 'Chạm vào bầu trời (hoặc từng mốc bên dưới) để thả đèn lớn mang câu chuyện của hai đứa nhé...';
+      document.querySelectorAll('.lantern-chip').forEach(c => c.classList.remove('done'));
+      document.getElementById('lanternPairBtn').classList.add('hidden');
+      document.getElementById('lanternNextBtn').classList.add('hidden');
+    }
+    document.querySelectorAll('.lantern-chip').forEach(ch => ch.addEventListener('click', (e) => { e.stopPropagation(); launchLanternAt(Number(ch.dataset.i)); }));
+    document.getElementById('scene6').addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button') || lanternCount >= 5) return;
+      launchLanternAt(lanternCount, e.clientX);
+    });
+
+    // ==================== SCENE 7: ENVELOPE + LETTER + WISH BOX ====================
+    const pages = [
+      'Thấm thoắt thời gian bên nhau, mỗi khoảnh khắc trôi qua đều là một món quà quý giá mà anh luôn trân trọng...',
+      'Khoảng thời gian qua tuy không phải là dài nhưng cũng là khoảng thời gian cho anh và em có thể hiểu nhau hơn.',
+      'Đôi lúc ta cãi nhau từ những chuyện nhỏ nhất với những cái tôi rất cao. Nhiều lúc cả 2 đứa thất vọng về nhau lắm chứ.',
+      'Nhưng sau tất cả, anh nhận ra không ai có thể thay thế được em. Cảm ơn em vì đã luôn ở lại và nắm tay anh.',
+      'Cảm ơn Quỳnh Anh đã đến bên đời Tiến Minh. Chúc em một mùa Giáng sinh thật ấm áp và hạnh phúc. Yêu em nhiều!\n— A ♥ M · 14.04 —'
+    ];
+    let pIdx = 0, typeTO = null;
+    function resetEnvelope() { document.getElementById('envelopeView').classList.remove('hidden'); document.getElementById('letterCardView').classList.add('hidden'); document.getElementById('wishModal').classList.add('hidden'); syncMusicUI(); }
+    document.getElementById('breakSealBtn').addEventListener('click', () => {
+      try { ensureAudio(); playTone(587.33, 0.25, 0.05); } catch (e) {}
+      spawnFireworks();
+      document.getElementById('envelopeView').classList.add('hidden'); document.getElementById('letterCardView').classList.remove('hidden');
+      pIdx = 0; renderLetter();
+    });
+    function runTypewriter(text) {
+      clearTimeout(typeTO); const el = document.getElementById('letterBody'); el.innerHTML = ''; let i = 0;
+      const tick = () => { if (i <= text.length) { el.innerHTML = text.slice(0, i) + (i < text.length ? '<span class="cursor-bar"></span>' : ''); i++; typeTO = setTimeout(tick, 30); } };
+      tick();
+    }
+    function renderLetter() {
+      document.getElementById('letterPageLabel').textContent = `${pIdx + 1} / ${pages.length}`;
+      document.getElementById('letterDots').innerHTML = pages.map((_, i) => `<span class="h-2 rounded-full ${i===pIdx?'w-5 bg-[#9b1c2e]':'w-2 bg-[#c99232]/45'}"></span>`).join('');
+      document.getElementById('letterNext').textContent = pIdx === pages.length - 1 ? 'Đọc lại ↺' : 'Trang sau →';
+      document.getElementById('openWishBtn').classList.toggle('hidden', pIdx !== pages.length - 1);
+      runTypewriter(pages[pIdx]);
+    }
+    document.getElementById('letterPrev').addEventListener('click', () => { if (pIdx > 0) { pIdx--; renderLetter(); } });
+    document.getElementById('letterNext').addEventListener('click', () => { pIdx = pIdx < pages.length - 1 ? pIdx + 1 : 0; renderLetter(); });
+    document.getElementById('letterRereadBtn').addEventListener('click', () => { pIdx = 0; renderLetter(); });
+
+    let selectedWish = "1 buổi đi ăn Pizza 4P's cùng anh", finalWishText = selectedWish;
+    document.querySelectorAll('.wish-chip').forEach(ch => ch.addEventListener('click', () => {
+      document.querySelectorAll('.wish-chip').forEach(x => x.classList.remove('active')); ch.classList.add('active'); selectedWish = ch.dataset.w; document.getElementById('customWishInput').value = '';
+    }));
+    document.getElementById('openWishBtn').addEventListener('click', () => document.getElementById('wishModal').classList.remove('hidden'));
+    function closeWishModal() { document.getElementById('wishModal').classList.add('hidden'); }
+    document.getElementById('sendWishBtn').addEventListener('click', () => {
+      finalWishText = document.getElementById('customWishInput').value.trim() || selectedWish;
+      document.getElementById('wishResultText').textContent = `“${finalWishText}”`;
+      document.getElementById('wishResultBox').classList.remove('hidden'); document.getElementById('saveWishPngBtn').classList.remove('hidden');
+      spawnFireworks(); showToast('🎁 Đã gửi điều ước! Lưu phiếu lại để đòi quà nhé ♥');
+    });
+
+    document.getElementById('saveWishPngBtn').addEventListener('click', async () => {
+      await document.fonts.ready;
+      const c = document.createElement('canvas'); c.width = 1000; c.height = 640; const ctx = c.getContext('2d');
+      const bg = ctx.createLinearGradient(0, 0, 1000, 640); bg.addColorStop(0, '#5e0e1b'); bg.addColorStop(0.5, '#9b1c2e'); bg.addColorStop(1, '#4a0b15');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, 1000, 640);
+      const card = ctx.createLinearGradient(0, 36, 0, 604); card.addColorStop(0, '#fffdf7'); card.addColorStop(0.5, '#fbf0d9'); card.addColorStop(1, '#f3dfb6');
+      ctx.fillStyle = card; ctx.beginPath(); ctx.roundRect(38, 38, 924, 564, 24); ctx.fill();
+      ctx.strokeStyle = '#c99232'; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(52, 52, 896, 536, 18); ctx.stroke();
+      ctx.fillStyle = '#9b1c2e'; ctx.font = 'bold 20px "Be Vietnam Pro", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('✦  VÉ ĐẶC QUYỀN ĐÊM GIÁNG SINH  ✦', 500, 118);
+      ctx.fillStyle = '#3a1f16'; ctx.font = 'bold 42px "Playfair Display", "Be Vietnam Pro", serif'; ctx.fillText('PHIẾU ĐIỀU ƯỚC'.normalize('NFC'), 500, 174);
+      ctx.fillStyle = '#7d1120'; ctx.font = 'italic bold 34px "Playfair Display", "Be Vietnam Pro", serif'; ctx.fillText(`“${finalWishText}”`.normalize('NFC'), 500, 290);
+      ctx.save(); ctx.translate(820, 470); ctx.fillStyle = '#9b1c2e'; ctx.beginPath(); ctx.arc(0, 0, 54, 0, Math.PI*2); ctx.fill(); ctx.fillStyle = '#fde08d'; ctx.font = 'bold 20px "Playfair Display", serif'; ctx.fillText('A ♥ M', 0, 6); ctx.restore();
+      ctx.textAlign = 'left'; ctx.fillStyle = '#784b2a'; ctx.font = '600 16px "Be Vietnam Pro", sans-serif'; ctx.fillText('NGƯỜI ƯỚC', 110, 435);
+      ctx.fillStyle = '#3a1f16'; ctx.font = 'bold 26px "Playfair Display", "Be Vietnam Pro", serif'; ctx.fillText('Quỳnh Anh'.normalize('NFC'), 110, 468);
+      ctx.fillStyle = '#784b2a'; ctx.font = '600 16px "Be Vietnam Pro", sans-serif'; ctx.fillText('NGƯỜI THỰC HIỆN', 330, 435);
+      ctx.fillStyle = '#3a1f16'; ctx.font = 'bold 26px "Playfair Display", "Be Vietnam Pro", serif'; ctx.fillText('Tiến Minh ♥'.normalize('NFC'), 330, 468);
+      const a = document.createElement('a'); a.download = 'phieu-dieu-uoc-VIP-AM.png'; a.href = c.toDataURL('image/png'); a.click();
+      showToast('✨ Đã lưu Phiếu Điều Ước VIP! 💾');
+    });
+
+    document.getElementById('savePngBtn').addEventListener('click', async () => {
+      await document.fonts.ready;
+      const c = document.createElement('canvas'); c.width = 900; c.height = 1160; const ctx = c.getContext('2d');
+      const bg = ctx.createLinearGradient(0, 0, 900, 1160); bg.addColorStop(0, '#5e0e1b'); bg.addColorStop(0.5, '#8a1626'); bg.addColorStop(1, '#460a13');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, 900, 1160);
+      const card = ctx.createLinearGradient(0, 42, 0, 1118); card.addColorStop(0, '#fffdf7'); card.addColorStop(0.5, '#fbf0d9'); card.addColorStop(1, '#f3dfb6');
+      ctx.fillStyle = card; ctx.beginPath(); ctx.roundRect(42, 42, 816, 1076, 26); ctx.fill();
+      ctx.strokeStyle = '#c99232'; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(58, 58, 784, 1044, 18); ctx.stroke();
+      ctx.textAlign = 'center';
+      ctx.save(); ctx.translate(450, 185); ctx.fillStyle = '#9b1c2e'; ctx.beginPath(); ctx.arc(0, 0, 64, 0, Math.PI*2); ctx.fill(); ctx.fillStyle = '#fde08d'; ctx.font = 'bold 28px "Playfair Display", serif'; ctx.fillText('A ♥ M', 0, 10); ctx.restore();
+      ctx.fillStyle = '#9b1c2e'; ctx.font = 'bold 20px "Be Vietnam Pro", sans-serif'; ctx.fillText('✦  ĐÊM NOEL CỦA EM · 14.04  ✦', 450, 295);
+      ctx.fillStyle = '#3a1f16'; ctx.font = 'italic 34px "Playfair Display", "Be Vietnam Pro", serif';
+      const lines = [];
+      for (const para of pages[pIdx].normalize('NFC').split('\n')) {
+        let line = '';
+        for (const w of para.split(' ')) { const test = line + w + ' '; if (ctx.measureText(test).width > 640) { lines.push(line.trim()); line = w + ' '; } else line = test; }
+        if (line.trim()) lines.push(line.trim());
+      }
+      let y = 590 - ((lines.length - 1)*58)/2;
+      for (const l of lines) { ctx.fillText(l, 450, y); y += 58; }
+      ctx.fillStyle = '#784b2a'; ctx.font = '600 18px "Be Vietnam Pro", sans-serif'; ctx.fillText('GỬI QUỲNH ANH', 450, 960);
+      ctx.fillStyle = '#8f1d2c'; ctx.font = 'italic bold 34px "Playfair Display", "Be Vietnam Pro", serif'; ctx.fillText('Tiến Minh ♥'.normalize('NFC'), 450, 1008);
+      const a = document.createElement('a'); a.download = `thiep-noel-AM-trang-${pIdx+1}.png`; a.href = c.toDataURL('image/png'); a.click();
+      showToast('✨ Đã lưu ảnh thiệp VIP PNG! 💾');
+    });
+
+    document.getElementById('startGiftBtn').addEventListener('click', () => {
+      const ov = document.getElementById('introOverlay');
+      ov.classList.add('hide');
+      ov.style.display = 'none';
+      musicOn = true;
+      try { tryStartMusic(); } catch (e) {}
+      try { spawnFireworks(); } catch (e) {}
+      try { resetS1(); drawS1(); } catch (e) {}
+    });
+    document.getElementById('heartRainBtn').addEventListener('click', () => {
+      if (navigator.vibrate) navigator.vibrate([40, 30, 40]);
+      const w = fxCanvas.width;
+      for (let i = 0; i < 45; i++) setTimeout(() => fxParticles.push({ x: Math.random()*w, y: -20, vx: (Math.random()-0.5)*1.8, vy: 2.2+Math.random()*2.8, life: 1, decay: 0.0045+Math.random()*0.003, size: 16+Math.random()*14, sym: Math.random()<0.7?'♥':'❤', col: ['#fda4af','#cf2b42','#fde08d','#ff6b8b'][Math.floor(Math.random()*4)] }), i*55);
+      showToast('💖 Gửi ngàn trái tim tới Quỳnh Anh!');
+    });
+
+    window.addEventListener('resize', () => { initGlobalSnow(); resizeFx(); if (curScene === 1) resizeS1(); if (curScene === 4) startTrain(); });
+    window.addEventListener('DOMContentLoaded', () => {
+      initGlobalSnow(); resetS1(); drawS1(); tryStartMusic();
+    });
+  </script>
+</body>
+</html>
